@@ -79,8 +79,8 @@ input,select{width:100%;padding:13px;margin:9px 0;border:1px solid #ccd8df;borde
 </div>
 
 <script>
-const supabaseClient = window.supabaseClient;
-if (!supabaseClient) {
+const client = window.supabaseClient;
+if (!client) {
   document.getElementById("message").textContent = "تعذر تحميل خدمة الحسابات. حدّث الصفحة أو حاول لاحقًا.";
 }
 
@@ -100,7 +100,7 @@ document.getElementById("paymentForm").addEventListener("submit", async function
     message.textContent = text;
     message.scrollIntoView({ behavior: "smooth", block: "center" });
   };
-  if (!supabaseClient) {
+  if (!client) {
     showMessage("خدمة الحسابات غير متاحة حاليًا. حدّث الصفحة وحاول مرة أخرى.");
     return;
   }
@@ -127,7 +127,7 @@ document.getElementById("paymentForm").addEventListener("submit", async function
 
   try {
     const { data: sessionData, error: sessionError } =
-      await supabaseClient.auth.getSession();
+      await client.auth.getSession();
 
     if (sessionError) throw sessionError;
 
@@ -144,7 +144,7 @@ document.getElementById("paymentForm").addEventListener("submit", async function
 
     const filePath = `${user.id}/${requestId}.${extension}`;
 
-    const { error: uploadError } = await supabaseClient.storage
+    const { error: uploadError } = await client.storage
       .from("payment-receipts")
       .upload(filePath, file, {
         contentType: file.type,
@@ -156,7 +156,7 @@ document.getElementById("paymentForm").addEventListener("submit", async function
 
     const amount = plan === "monthly" ? 100 : 450;
 
-    const { error: insertError } = await supabaseClient
+    const { error: insertError } = await client
       .rpc("submit_subscription_request", {
         p_plan: plan,
         p_amount: amount,
@@ -175,7 +175,7 @@ document.getElementById("paymentForm").addEventListener("submit", async function
   } catch (error) {
     console.error(error);
     if (uploadedFilePath) {
-      const { error: cleanupError } = await supabaseClient.storage
+      const { error: cleanupError } = await client.storage
         .from("payment-receipts")
         .remove([uploadedFilePath]);
       if (cleanupError) console.error("Receipt cleanup failed:", cleanupError);
