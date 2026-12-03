@@ -30,14 +30,14 @@ input,select{width:100%;padding:13px;margin:9px 0;border:1px solid #ccd8df;borde
 
 <div class="card">
 <h2>الباقة الشهرية</h2>
-<div class="price">200 جنيه</div>
+<div class="price">100 جنيه</div>
 <button onclick="choosePlan('monthly')">اختيار الباقة الشهرية</button>
 </div>
 
 <div class="card">
 <h2>الباقة السنوية</h2>
-<div class="price">2000 جنيه</div>
-<p style="text-align:center">وفّر 400 جنيه سنويًا</p>
+<div class="price">450 جنيه</div>
+<p style="text-align:center">وفّر 750 جنيه سنويًا</p>
 <button onclick="choosePlan('yearly')">اختيار الباقة السنوية</button>
 </div>
 
@@ -47,15 +47,15 @@ input,select{width:100%;padding:13px;margin:9px 0;border:1px solid #ccd8df;borde
 <div class="note">
 <strong>طريقة الدفع: Vodafone Cash</strong><br>
 حوّل المبلغ إلى رقم المحفظة التالي:<br>
-<strong>أضف رقم محفظتك هنا بنفسك</strong><br>
+<strong>01024743597</strong><br>
 بعد التحويل، اكتب رقم العملية وارفع صورة الإيصال.
 </div>
 
 <form id="paymentForm">
 <select id="plan" required>
 <option value="">اختر الباقة</option>
-<option value="monthly">شهرية - 200 جنيه</option>
-<option value="yearly">سنوية - 2000 جنيه</option>
+<option value="monthly">شهرية - 100 جنيه</option>
+<option value="yearly">سنوية - 450 جنيه</option>
 </select>
 
 <input id="reference" placeholder="رقم العملية" required>
@@ -132,7 +132,7 @@ document.getElementById("paymentForm").addEventListener("submit", async function
 
     if (uploadError) throw uploadError;
 
-    const amount = plan === "monthly" ? 200 : 2000;
+    const amount = plan === "monthly" ? 100 : 450;
 
     const { error: insertError } = await supabaseClient
       .from("subscription_requests")
