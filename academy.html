@@ -971,90 +971,107 @@ renderQuestion();
     return data.signedUrl;
   }
 
+  let loadingRequests = false;
+
   async function loadRequests() {
+    if (loadingRequests) return;
+    loadingRequests = true;
+    refreshButton.disabled = true;
+    refreshButton.textContent = 'جاري التحديث...';
     status('جاري تحميل الطلبات...');
     requestsBox.replaceChildren();
 
-    const { data, error } = await db.rpc('admin_list_subscription_requests');
+    try {
+      const { data, error } = await db.rpc('admin_list_subscription_requests');
 
-    if (error) {
-      status('تعذر تحميل الطلبات: ' + error.message, true);
-      return;
-    }
+      if (error) {
+        status('تعذر تحميل الطلبات: ' + error.message, true);
+        addText(requestsBox, 'p', 'اضغط «تحديث الطلبات» للمحاولة مرة أخرى.', 'color:#ffcf8a');
+        return;
+      }
 
-    const rows = Array.isArray(data) ? data : [];
+      const rows = Array.isArray(data) ? data : [];
 
-    if (!rows.length) {
-      status('لا توجد طلبات اشتراك حاليًا.');
-      return;
-    }
+      if (!rows.length) {
+        status('لا توجد طلبات اشتراك حاليًا.');
+        return;
+      }
 
-    for (const request of rows) {
-      const card = document.createElement('article');
-      card.style.cssText =
-        'background:#0b2035;border:1px solid #31546b;border-radius:12px;padding:16px;overflow-wrap:anywhere';
+      for (const request of rows) {
+        const card = document.createElement('article');
+        card.style.cssText =
+          'background:#0b2035;border:1px solid #31546b;border-radius:12px;padding:16px;overflow-wrap:anywhere';
 
-      addText(card, 'h3',
-        'طلب اشتراك — ' + (request.plan || 'بدون خطة'),
-        'color:#19d5c1;margin-bottom:8px'
-      );
-      addText(card, 'p', 'الطالب: ' + (request.student_email || request.user_id || 'غير معروف'));
-      addText(card, 'p', 'معرّف الطالب: ' + (request.user_id || '—'));
-      addText(card, 'p', 'المبلغ: ' + (request.amount ?? '—') + ' جنيه');
-      addText(card, 'p', 'طريقة الدفع: ' + (request.payment_method || '—'));
-      addText(card, 'p', 'رقم العملية: ' + (request.transaction_reference || '—'));
-      addText(card, 'p', 'الحالة: ' + (request.status || '—'));
-      addText(card, 'p', 'تاريخ الطلب: ' +
-        (request.created_at ? new Date(request.created_at).toLocaleString('ar-EG') : '—'));
+        addText(card, 'h3',
+          'طلب اشتراك — ' + (request.plan || 'بدون خطة'),
+          'color:#19d5c1;margin-bottom:8px'
+        );
+        addText(card, 'p', 'الطالب: ' + (request.student_email || request.user_id || 'غير معروف'));
+        addText(card, 'p', 'معرّف الطالب: ' + (request.user_id || '—'));
+        addText(card, 'p', 'المبلغ: ' + (request.amount ?? '—') + ' جنيه');
+        addText(card, 'p', 'طريقة الدفع: ' + (request.payment_method || '—'));
+        addText(card, 'p', 'رقم العملية: ' + (request.transaction_reference || '—'));
+        addText(card, 'p', 'الحالة: ' + (request.status || '—'));
+        addText(card, 'p', 'تاريخ الطلب: ' +
+          (request.created_at ? new Date(request.created_at).toLocaleString('ar-EG') : '—'));
 
-      const receiptUrl = await createReceiptLink(request.receipt_url);
-      if (receiptUrl) {
-        const receipt = document.createElement('a');
-        receipt.href = receiptUrl;
-        receipt.target = '_blank';
-        receipt.rel = 'noopener noreferrer';
-        receipt.textContent = 'عرض إيصال الدفع (رابط آمن لمدة 5 دقائق)';
-        receipt.style.cssText =
-          'display:inline-block;color:#19d5c1;margin:10px 0;text-decoration:underline';
-        card.appendChild(receipt);
+        const receiptUrl = await createReceiptLink(request.receipt_url);
+        if (receiptUrl) {
+          const receipt = document.createElement('a');
+          receipt.href = receiptUrl;
+          receipt.target = '_blank';
+          receipt.rel = 'noopener noreferrer';
+          receipt.textContent = 'عرض إيصال الدفع (رابط آمن لمدة 5 دقائق)';
+          receipt.style.cssText =
+            'display:inline-block;color:#19d5c1;margin:10px 0;text-decoration:underline';
+          card.appendChild(receipt);
 
-        if (/\.(png|jpe?g|webp)(\?|$)/i.test(request.receipt_url || '')) {
-          const image = document.createElement('img');
-          image.src = receiptUrl;
-          image.alt = 'إيصال الدفع';
-          image.loading = 'lazy';
-          image.style.cssText = 'display:block;max-width:100%;max-height:360px;margin:12px auto;border-radius:10px';
-          card.appendChild(image);
+          if (/\\.(png|jpe?g|webp)(\\?|$)/i.test(request.receipt_url || '')) {
+            const image = document.createElement('img');
+            image.src = receiptUrl;
+            image.alt = 'إيصال الدفع';
+            image.loading = 'lazy';
+            image.style.cssText = 'display:block;max-width:100%;max-height:360px;margin:12px auto;border-radius:10px';
+            card.appendChild(image);
+          }
+        } else {
+          addText(card, 'p', 'تعذر إنشاء رابط آمن لعرض الإيصال.', 'color:#ffb4b4');
         }
-      } else {
-        addText(card, 'p', 'تعذر إنشاء رابط آمن لعرض الإيصال.', 'color:#ffb4b4');
+
+        if (request.status === 'pending') {
+          const actions = document.createElement('div');
+          actions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-top:12px';
+
+          const approve = document.createElement('button');
+          approve.type = 'button';
+          approve.className = 'btn primary';
+          approve.textContent = request.plan === 'yearly'
+            ? 'موافقة وتفعيل سنة' : 'موافقة وتفعيل شهر';
+
+          const reject = document.createElement('button');
+          reject.type = 'button';
+          reject.className = 'btn secondary';
+          reject.textContent = 'رفض الطلب';
+
+          approve.addEventListener('click', () => review(request.id, 'approved', approve, reject));
+          reject.addEventListener('click', () => review(request.id, 'rejected', approve, reject));
+          actions.append(approve, reject);
+          card.appendChild(actions);
+        }
+
+        requestsBox.appendChild(card);
       }
 
-      if (request.status === 'pending') {
-        const actions = document.createElement('div');
-        actions.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;margin-top:12px';
-
-        const approve = document.createElement('button');
-        approve.type = 'button';
-        approve.className = 'btn primary';
-        approve.textContent = request.plan === 'yearly'
-          ? 'موافقة وتفعيل سنة' : 'موافقة وتفعيل شهر';
-
-        const reject = document.createElement('button');
-        reject.type = 'button';
-        reject.className = 'btn secondary';
-        reject.textContent = 'رفض الطلب';
-
-        approve.addEventListener('click', () => review(request.id, 'approved', approve, reject));
-        reject.addEventListener('click', () => review(request.id, 'rejected', approve, reject));
-        actions.append(approve, reject);
-        card.appendChild(actions);
-      }
-
-      requestsBox.appendChild(card);
+      status('تم تحميل ' + rows.length + ' طلب.');
+    } catch (error) {
+      console.error('Subscription requests loading failed:', error);
+      status('حدث خطأ غير متوقع أثناء تحميل الطلبات.', true);
+      addText(requestsBox, 'p', 'راجع اتصال الإنترنت ثم اضغط «تحديث الطلبات» للمحاولة مرة أخرى.', 'color:#ffcf8a');
+    } finally {
+      loadingRequests = false;
+      refreshButton.disabled = false;
+      refreshButton.textContent = 'تحديث الطلبات';
     }
-
-    status('تم تحميل ' + rows.length + ' طلب.');
   }
 
   async function review(requestId, decision, approveButton, rejectButton) {
