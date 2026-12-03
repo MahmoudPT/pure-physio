@@ -567,6 +567,12 @@ footer p{color:var(--muted);font-size:13px}
   </div>
 
   <div class="hub-panel" style="margin-top:18px"><h3>اختبار سريع في أساسيات العلاج الطبيعي</h3><p style="color:var(--muted);font-size:13px">أسئلة تعليمية قصيرة مع توضيح الإجابة.</p><div id="hubQuizQuestion" style="font-weight:bold;margin:12px 0"></div><div id="hubQuizOptions"></div><div class="quiz-feedback" id="hubQuizFeedback" aria-live="polite"></div><div class="hub-actions" style="margin-top:12px"><button type="button" id="hubQuizNext">السؤال التالي</button></div></div>
+
+  <div class="hub-two" style="margin-top:18px">
+   <div class="hub-panel"><h3>مخطط المذاكرة الشخصي</h3><p style="color:var(--muted);font-size:13px">أضف الموضوعات التي تريد مذاكرتها وتابع إنجازك على هذا الجهاز.</p><form id="studyTaskForm" style="display:flex;gap:8px;flex-wrap:wrap"><input id="studyTaskInput" maxlength="100" required placeholder="مثال: مراجعة عضلات الكتف" style="flex:1;min-width:180px"><button type="submit" class="btn primary">إضافة</button></form><div id="studyTaskList" style="display:grid;gap:8px;margin-top:12px"></div><p id="studyTaskProgress" style="color:var(--teal);font-size:12px;margin-top:10px"></p></div>
+   <div class="hub-panel"><h3>ملاحظاتي الدراسية</h3><p style="color:var(--muted);font-size:13px">اكتب نقاط المراجعة المهمة؛ تُحفظ محليًا على نفس المتصفح.</p><textarea id="studyNotes" rows="6" maxlength="5000" placeholder="اكتب ملاحظاتك هنا..." style="width:100%;margin-top:10px;padding:12px;border-radius:9px;border:1px solid #31546b;background:#0a2035;color:white;font:inherit;resize:vertical"></textarea><p id="studyNotesStatus" style="color:var(--muted);font-size:12px;margin-top:7px">لا تكتب بيانات شخصية أو معلومات مرضى.</p></div>
+  </div>
+
   <p class="hub-disclaimer">المحتوى تعليمي عام للطلاب، وقد يحتاج إلى مراجعة وتحديث وفق المحاضرات والمراجع المعتمدة. لا تستخدمه لتشخيص نفسك أو غيرك أو لاتخاذ قرار علاجي دون تقييم وإشراف مختص مؤهل.</p>
  </div>
 </section>
@@ -1365,6 +1371,33 @@ renderQuestion();
   });
  }
  document.getElementById('hubQuizNext').addEventListener('click',()=>{qi=(qi+1)%qs.length;renderQuiz()});renderQuiz();
+
+ // Personal study planner and local notes: stored only in this browser.
+ const taskForm=document.getElementById('studyTaskForm');
+ const taskInput=document.getElementById('studyTaskInput');
+ const taskList=document.getElementById('studyTaskList');
+ const taskProgress=document.getElementById('studyTaskProgress');
+ const notes=document.getElementById('studyNotes');
+ const notesStatus=document.getElementById('studyNotesStatus');
+ let tasks=[];
+ try{tasks=JSON.parse(localStorage.getItem('purePhysioStudyTasks')||'[]');if(!Array.isArray(tasks))tasks=[];}catch(e){tasks=[];}
+ function saveTasks(){try{localStorage.setItem('purePhysioStudyTasks',JSON.stringify(tasks));}catch(e){taskProgress.textContent='تعذر الحفظ على هذا المتصفح.';}}
+ function renderTasks(){
+  taskList.innerHTML='';
+  tasks.forEach((task,index)=>{
+   const row=document.createElement('label');row.style.cssText='display:flex;gap:9px;align-items:center;background:#0a2035;padding:9px 11px;border-radius:9px;border:1px solid #31546b';
+   const check=document.createElement('input');check.type='checkbox';check.checked=!!task.done;check.addEventListener('change',()=>{tasks[index].done=check.checked;saveTasks();renderTasks()});
+   const title=document.createElement('span');title.textContent=task.title;title.style.cssText='flex:1;overflow-wrap:anywhere;color:'+(task.done?'#9bb0bf':'white')+';text-decoration:'+(task.done?'line-through':'none');
+   const del=document.createElement('button');del.type='button';del.textContent='حذف';del.className='secondary-hub';del.style.cssText='border:1px solid #527087;background:transparent;color:white;border-radius:7px;padding:5px 9px';del.addEventListener('click',()=>{tasks.splice(index,1);saveTasks();renderTasks()});
+   row.append(check,title,del);taskList.appendChild(row);
+  });
+  const done=tasks.filter(t=>t.done).length;taskProgress.textContent='أنجزت '+done+' من '+tasks.length+' مهام.';
+ }
+ taskForm.addEventListener('submit',event=>{event.preventDefault();const title=taskInput.value.trim();if(!title)return;tasks.push({title,done:false});saveTasks();taskInput.value='';renderTasks()});
+ renderTasks();
+ try{notes.value=localStorage.getItem('purePhysioStudyNotes')||'';}catch(e){}
+ notes.addEventListener('input',()=>{try{localStorage.setItem('purePhysioStudyNotes',notes.value);notesStatus.textContent='تم حفظ ملاحظاتك على هذا الجهاز.';}catch(e){notesStatus.textContent='تعذر حفظ الملاحظات في هذا المتصفح.';}});
+
 })();
 </script>
 
