@@ -271,6 +271,18 @@ footer p{color:var(--muted);font-size:13px}
 @media(max-width:850px){.hub-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.hub-grid,.hub-two{grid-template-columns:1fr}.glossary-list{grid-template-columns:1fr}}
 
+
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.case-card{background:#0a2035;border:1px solid #31546b;border-radius:12px;padding:16px}
+.case-card h4{color:var(--teal);margin-bottom:8px}
+.case-card p,.case-card li{color:var(--muted);font-size:13px;line-height:1.8}
+.case-card summary{cursor:pointer;color:var(--teal);margin-top:10px;font-weight:bold}
+.bank-controls{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.bank-controls select{flex:1;min-width:180px;padding:11px;border-radius:9px;background:#0a2035;color:white;border:1px solid #31546b}
+.bank-progress{height:8px;background:#18364c;border-radius:9px;overflow:hidden;margin:12px 0}
+.bank-progress span{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+@media(max-width:600px){.case-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 
@@ -571,6 +583,28 @@ footer p{color:var(--muted);font-size:13px}
   <div class="hub-two" style="margin-top:18px">
    <div class="hub-panel"><h3>مخطط المذاكرة الشخصي</h3><p style="color:var(--muted);font-size:13px">أضف الموضوعات التي تريد مذاكرتها وتابع إنجازك على هذا الجهاز.</p><form id="studyTaskForm" style="display:flex;gap:8px;flex-wrap:wrap"><input id="studyTaskInput" maxlength="100" required placeholder="مثال: مراجعة عضلات الكتف" style="flex:1;min-width:180px"><button type="submit" class="btn primary">إضافة</button></form><div id="studyTaskList" style="display:grid;gap:8px;margin-top:12px"></div><p id="studyTaskProgress" style="color:var(--teal);font-size:12px;margin-top:10px"></p></div>
    <div class="hub-panel"><h3>ملاحظاتي الدراسية</h3><p style="color:var(--muted);font-size:13px">اكتب نقاط المراجعة المهمة؛ تُحفظ محليًا على نفس المتصفح.</p><textarea id="studyNotes" rows="6" maxlength="5000" placeholder="اكتب ملاحظاتك هنا..." style="width:100%;margin-top:10px;padding:12px;border-radius:9px;border:1px solid #31546b;background:#0a2035;color:white;font:inherit;resize:vertical"></textarea><p id="studyNotesStatus" style="color:var(--muted);font-size:12px;margin-top:7px">لا تكتب بيانات شخصية أو معلومات مرضى.</p></div>
+  </div>
+
+
+  <div class="hub-panel" style="margin-top:18px" id="clinicalCases">
+   <h3>مكتبة الحالات التعليمية</h3>
+   <p style="color:var(--muted);font-size:13px">سيناريوهات افتراضية لتدريب التفكير السريري وربط العلوم الأساسية بالتقييم. ليست تشخيصًا أو وصفة علاجية.</p>
+   <div class="case-grid">
+    <article class="case-card"><h4>حالة تعليمية 1 — ألم أسفل الظهر</h4><p>شخص افتراضي يعمل لفترات طويلة في وضع الجلوس ويذكر وجود ألم متكرر أسفل الظهر يؤثر في بعض أنشطته اليومية.</p><details><summary>أسئلة للنقاش</summary><ul><li>ما المعلومات الإضافية التي ينبغي جمعها في التاريخ المرضي؟</li><li>ما الفرق بين وصف الأعراض وتحديد التشخيص؟</li><li>ما العلامات التي تستدعي إحالة طبية عاجلة وفق البروتوكولات المعتمدة؟</li><li>كيف يمكن توثيق تأثير المشكلة على الوظيفة؟</li></ul></details></article>
+    <article class="case-card"><h4>حالة تعليمية 2 — اتزان ومشي</h4><p>شخص افتراضي كبير في السن يذكر شعوره بعدم الثبات أثناء المشي ويقلل خروجه من المنزل خوفًا من السقوط.</p><details><summary>أسئلة للنقاش</summary><ul><li>ما عناصر التاريخ المرضي والبيئة المنزلية المهمة؟</li><li>ما الفرق بين الاتزان الثابت والديناميكي؟</li><li>ما المقاييس الوظيفية التي يمكن دراستها تحت إشراف مختص؟</li><li>كيف تؤثر الأدوية والحالة الصحية العامة على التقييم؟</li></ul></details></article>
+    <article class="case-card"><h4>حالة تعليمية 3 — إصابة رياضية</h4><p>لاعب افتراضي يذكر حدوث ألم في الكاحل بعد نشاط رياضي، مع صعوبة في أداء بعض المهام المعتادة.</p><details><summary>أسئلة للنقاش</summary><ul><li>ما تفاصيل آلية الإصابة التي يجب توثيقها؟</li><li>لماذا لا يكفي اختبار واحد لتحديد طبيعة الإصابة؟</li><li>ما أهمية فحص الوظيفة ومقارنة النتائج بالسياق؟</li><li>متى تكون الإحالة للتقييم الطبي ضرورية؟</li></ul></details></article>
+    <article class="case-card"><h4>حالة تعليمية 4 — تأهيل عصبي</h4><p>شخص افتراضي بعد حدث عصبي لديه تحديات في التناسق الحركي وأداء بعض أنشطة الحياة اليومية.</p><details><summary>أسئلة للنقاش</summary><ul><li>ما الفرق بين impairment وactivity limitation وparticipation restriction؟</li><li>كيف نضع أهدافًا وظيفية قابلة للقياس؟</li><li>ما أهمية العمل ضمن فريق متعدد التخصصات؟</li><li>كيف نتابع التغير باستخدام مقاييس نتائج مناسبة؟</li></ul></details></article>
+   </div>
+  </div>
+  <div class="hub-panel" style="margin-top:18px" id="questionBank">
+   <h3>بنك أسئلة موسّع</h3>
+   <p style="color:var(--muted);font-size:13px">تدرّب على أسئلة من مواد مختلفة، واعرف تفسير الإجابة بعد الاختيار.</p>
+   <div class="bank-controls"><select id="bankSubject" aria-label="اختر المادة"><option value="all">كل المواد</option><option value="anatomy">Anatomy</option><option value="physiology">Physiology</option><option value="biomechanics">Biomechanics</option><option value="assessment">Assessment</option><option value="clinical">Clinical Sciences</option><option value="research">Research</option></select><button type="button" class="btn primary" id="bankStart">ابدأ الاختبار</button></div>
+   <div class="bank-progress"><span id="bankProgressBar"></span></div>
+   <p id="bankCounter" style="color:var(--muted);font-size:12px">اختَر المادة واضغط ابدأ.</p>
+   <div id="bankQuestion" style="font-weight:bold;margin:14px 0"></div><div id="bankOptions"></div><p id="bankFeedback" class="quiz-feedback" aria-live="polite"></p>
+   <div class="hub-actions" style="margin-top:12px"><button type="button" id="bankNext" disabled>التالي</button><button type="button" class="secondary-hub" id="bankRestart">إعادة الاختبار</button></div>
+   <p id="bankScore" style="color:var(--teal);font-size:13px;margin-top:10px"></p>
   </div>
 
   <p class="hub-disclaimer">المحتوى تعليمي عام للطلاب، وقد يحتاج إلى مراجعة وتحديث وفق المحاضرات والمراجع المعتمدة. لا تستخدمه لتشخيص نفسك أو غيرك أو لاتخاذ قرار علاجي دون تقييم وإشراف مختص مؤهل.</p>
@@ -1398,6 +1432,49 @@ renderQuestion();
  try{notes.value=localStorage.getItem('purePhysioStudyNotes')||'';}catch(e){}
  notes.addEventListener('input',()=>{try{localStorage.setItem('purePhysioStudyNotes',notes.value);notesStatus.textContent='تم حفظ ملاحظاتك على هذا الجهاز.';}catch(e){notesStatus.textContent='تعذر حفظ الملاحظات في هذا المتصفح.';}});
 
+})();
+</script>
+
+
+<script>
+(function(){
+ const questions=[
+ {s:'anatomy',q:'أي عظمة تُعد جزءًا من الحزام الكتفي؟',o:['Scapula','Femur','Tibia','Patella'],a:0,e:'Scapula عظمة لوح الكتف وتشارك مع الترقوة في تكوين الحزام الكتفي.'},
+ {s:'anatomy',q:'أي نوع من المفاصل هو مفصل الكتف Glenohumeral؟',o:['Fibrous','Cartilaginous','Synovial ball-and-socket','Suture'],a:2,e:'مفصل الكتف زلالي كروي حُقّي ويسمح بحركات متعددة المحاور.'},
+ {s:'anatomy',q:'ما الوظيفة الأساسية للأربطة Ligaments؟',o:['ربط العضلة بالعظم','ربط العظام ببعضها ودعم المفصل','نقل الإشارات العصبية','إنتاج خلايا الدم'],a:1,e:'الأربطة تصل العظام ببعضها وتساهم في دعم واستقرار المفاصل.'},
+ {s:'anatomy',q:'أي مستوى يقسم الجسم إلى أمامي وخلفي؟',o:['Sagittal','Frontal','Transverse','Longitudinal فقط'],a:1,e:'Frontal أو Coronal plane يقسم الجسم إلى جزء أمامي وآخر خلفي.'},
+ {s:'physiology',q:'ما الوحدة الوظيفية الأساسية للعضلة الهيكلية؟',o:['Sarcomere','Neuron','Alveolus','Nephron'],a:0,e:'الساركومير هو الوحدة الانقباضية المتكررة داخل اللييفات العضلية.'},
+ {s:'physiology',q:'أي أيون يرتبط ببدء تفاعل الانقباض العضلي؟',o:['Calcium','Chloride فقط','Iodine','Iron'],a:0,e:'الكالسيوم يرتبط ببروتينات تنظيم الانقباض ويسمح بتفاعل الأكتين والميوسين.'},
+ {s:'physiology',q:'ما المقصود بـ negative feedback؟',o:['زيادة التغير الأصلي','استجابة تقلل الانحراف عن نقطة الاتزان','غياب الاستجابة','استجابة عشوائية'],a:1,e:'التغذية الراجعة السلبية تقلل التغير وتساعد على الحفاظ على الاتزان الداخلي.'},
+ {s:'physiology',q:'أين يحدث تبادل الغازات الأساسي في الرئة؟',o:['Trachea','Alveoli','Larynx','Pleura'],a:1,e:'الحويصلات الهوائية هي الموقع الرئيسي لتبادل الأكسجين وثاني أكسيد الكربون.'},
+ {s:'biomechanics',q:'ما وحدة قياس القوة في النظام الدولي؟',o:['Joule','Watt','Newton','Pascal'],a:2,e:'القوة تقاس بالنيوتن Newton.'},
+ {s:'biomechanics',q:'ما الذي يحدد العزم Torque حول محور؟',o:['القوة وذراع العزم العمودي','الكتلة فقط','السرعة فقط','الطول الكلي للجسم'],a:0,e:'العزم يعتمد على مقدار القوة والمسافة العمودية بين خط عملها ومحور الدوران.'},
+ {s:'biomechanics',q:'أي وصف يعبّر عن الحركة الزاوية؟',o:['انتقال الجسم كله في خط مستقيم','دوران جزء حول محور','ثبات الجسم دون حركة','تغير درجة الحرارة'],a:1,e:'الحركة الزاوية دوران حول محور.'},
+ {s:'biomechanics',q:'ماذا تعني قاعدة الارتكاز Base of Support؟',o:['المساحة التي يدعمها الجسم بملامسته لسطح الارتكاز','مركز المفصل','طول الطرف','قوة العضلة فقط'],a:0,e:'قاعدة الارتكاز هي مساحة الدعم التي تحددها نقاط التلامس مع السطح.'},
+ {s:'assessment',q:'ما الغرض من أخذ التاريخ المرضي Subjective History؟',o:['استبدال كل الفحص','فهم الشكوى والسياق والأهداف والمخاطر','إعطاء تشخيص نهائي دون فحص','تحديد التمارين مباشرة'],a:1,e:'التاريخ المرضي يجمع معلومات الشخص وأعراضه ووظيفته وأهدافه ومؤشرات السلامة.'},
+ {s:'assessment',q:'ماذا يقيس مقياس Goniometer غالبًا؟',o:['زاوية ومدى حركة المفصل','ضغط الدم','التوصيل العصبي','كتلة العظام'],a:0,e:'يستخدم الجونيوميتر لقياس زاوية المفصل ومدى الحركة.'},
+ {s:'assessment',q:'لماذا يجب توحيد وضعية الاختبار وتعليماته؟',o:['لتقليل موثوقية القياس','لتحسين قابلية تكرار ومقارنة النتائج','لإلغاء الحاجة للتوثيق','لضمان تشخيص واحد'],a:1,e:'توحيد الإجراء يقلل مصادر الاختلاف ويحسن موثوقية القياس.'},
+ {s:'assessment',q:'ما المقصود بـ functional outcome measure؟',o:['مقياس يصف الأداء والقدرة الوظيفية','اسم دواء','نوع نسيج','قياس الطول فقط'],a:0,e:'مقاييس النتائج الوظيفية تتابع النشاط والقدرة والتغير الذي يهم الشخص.'},
+ {s:'clinical',q:'أي مرحلتين أساسيتين تتكون منهما دورة المشي؟',o:['Flexion وExtension','Stance وSwing','Inhale وExhale','Push وPull'],a:1,e:'دورة المشي تنقسم بصورة أساسية إلى مرحلة الارتكاز ومرحلة التأرجح.'},
+ {s:'clinical',q:'ما المقصود بـ motor learning؟',o:['تغيرات مستمرة نسبيًا في القدرة على أداء مهارة نتيجة التدريب والخبرة','زيادة الطول','تغير لون الجلد','توقف الحركة'],a:0,e:'التعلم الحركي تغير في القدرة على أداء مهارة يرتبط بالممارسة والخبرة.'},
+ {s:'clinical',q:'ما أحد مبادئ الرعاية المتمحورة حول الشخص؟',o:['تجاهل أهداف الشخص','إشراك الشخص في القرارات واحترام تفضيلاته','استخدام خطة واحدة للجميع','عدم شرح الخيارات'],a:1,e:'الرعاية المتمحورة حول الشخص تشركه في القرارات وتحترم قيمه واحتياجاته.'},
+ {s:'clinical',q:'ماذا يعني red flag في التقييم السريري؟',o:['نتيجة طبيعية دائمًا','مؤشر قد يستدعي تقييمًا أو إحالة طبية إضافية','درجة في الامتحان','نوع من التمارين'],a:1,e:'علامات التحذير مؤشرات تستلزم الانتباه والتصرف وفق بروتوكولات الإحالة المعتمدة.'},
+ {s:'research',q:'ما الذي ترمز إليه P في سؤال PICO؟',o:['Population/Patient','Pressure','Performance فقط','Protocol'],a:0,e:'P تعني Population أو Patient أو Problem حسب صياغة السؤال.'},
+ {s:'research',q:'ماذا يعبّر Confidence Interval عن؟',o:['نطاق عدم اليقين حول تقدير إحصائي','عدد المشاركين فقط','قيمة الدواء','مدة العلاج'],a:0,e:'فاصل الثقة يوضح نطاقًا من القيم المتوافقة مع البيانات وفق مستوى ثقة محدد.'},
+ {s:'research',q:'هل الدلالة الإحصائية تعني بالضرورة أهمية سريرية؟',o:['نعم دائمًا','لا، يجب تفسير حجم الأثر والسياق','لا توجد علاقة بينهما مطلقًا','تعني أن الدراسة بلا تحيز'],a:1,e:'الأهمية السريرية تعتمد على حجم الأثر والسياق واحتياجات الأشخاص، وليس قيمة p وحدها.'},
+ {s:'research',q:'ما الهدف من informed consent؟',o:['إخفاء المعلومات','توضيح المعلومات والخيارات واحترام قرار الشخص','إلغاء حق الرفض','استبدال التوثيق'],a:1,e:'الموافقة المستنيرة تقوم على فهم المعلومات والخيارات والموافقة الطوعية.'}
+ ];
+ const subject=document.getElementById('bankSubject'),start=document.getElementById('bankStart'),next=document.getElementById('bankNext'),restart=document.getElementById('bankRestart');
+ if(!subject||!start)return;
+ let pool=[],index=0,score=0,locked=false;
+ const question=document.getElementById('bankQuestion'),options=document.getElementById('bankOptions'),feedback=document.getElementById('bankFeedback'),counter=document.getElementById('bankCounter'),bar=document.getElementById('bankProgressBar'),scoreBox=document.getElementById('bankScore');
+ function begin(){pool=questions.filter(x=>subject.value==='all'||x.s===subject.value);index=0;score=0;scoreBox.textContent='';next.disabled=true;show();}
+ function show(){
+  if(index>=pool.length){question.textContent='انتهى الاختبار!';options.innerHTML='';feedback.textContent='';counter.textContent='اكتمل الاختبار';bar.style.width='100%';scoreBox.textContent='نتيجتك: '+score+' من '+pool.length+' ('+Math.round(score/pool.length*100)+'%)';next.disabled=true;return;}
+  locked=false;const item=pool[index];question.textContent=item.q;counter.textContent='السؤال '+(index+1)+' من '+pool.length;bar.style.width=(index/pool.length*100)+'%';feedback.textContent='';options.innerHTML='';next.disabled=true;
+  item.o.forEach((choice,i)=>{const b=document.createElement('button');b.type='button';b.className='quiz-option';b.textContent=choice;b.addEventListener('click',()=>{if(locked)return;locked=true;if(i===item.a)score++;[...options.children].forEach((el,j)=>{el.disabled=true;if(j===item.a)el.style.borderColor='#36d69d';if(j===i&&j!==item.a)el.style.borderColor='#ff697b'});feedback.textContent=(i===item.a?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+item.e;next.disabled=false;scoreBox.textContent='النتيجة الحالية: '+score+' من '+(index+1);});options.appendChild(b);});
+ }
+ start.addEventListener('click',begin);restart.addEventListener('click',begin);next.addEventListener('click',()=>{if(!locked)return;index++;show();});begin();
 })();
 </script>
 
