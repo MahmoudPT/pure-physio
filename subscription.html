@@ -61,7 +61,7 @@ input,select{width:100%;padding:13px;margin:9px 0;border:1px solid #ccd8df;borde
 بعد التحويل، اكتب رقم العملية وارفع صورة الإيصال.
 </div>
 
-<form id="paymentForm">
+<form id="paymentForm" novalidate>
 <select id="plan" required>
 <option value="">اختر الباقة</option>
 <option value="monthly">شهرية - 100 جنيه</option>
@@ -96,24 +96,28 @@ document.getElementById("paymentForm").addEventListener("submit", async function
   const button = document.getElementById("submitButton");
   const plan = document.getElementById("plan").value;
   const reference = document.getElementById("reference").value.trim();
+  const showMessage = (text) => {
+    message.textContent = text;
+    message.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
   if (!supabaseClient) {
-    message.textContent = "خدمة الحسابات غير متاحة حاليًا. حدّث الصفحة وحاول مرة أخرى.";
+    showMessage("خدمة الحسابات غير متاحة حاليًا. حدّث الصفحة وحاول مرة أخرى.");
     return;
   }
   const file = document.getElementById("receipt").files[0];
 
   if (!file || !reference || !plan) {
-    message.textContent = "من فضلك أكمل جميع البيانات.";
+    showMessage("من فضلك اختر الباقة واكتب رقم العملية وارفع صورة الإيصال.");
     return;
   }
 
   if (file.size > 5 * 1024 * 1024) {
-    message.textContent = "حجم الصورة يجب ألا يتجاوز 5 ميجابايت.";
+    showMessage("حجم الصورة يجب ألا يتجاوز 5 ميجابايت.");
     return;
   }
 
   if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-    message.textContent = "ارفع صورة بصيغة JPG أو PNG أو WEBP فقط.";
+    showMessage("ارفع صورة بصيغة JPG أو PNG أو WEBP فقط.");
     return;
   }
 
@@ -130,7 +134,7 @@ document.getElementById("paymentForm").addEventListener("submit", async function
     const user = sessionData.session?.user;
 
     if (!user) {
-      message.textContent = "سجّل الدخول من صفحة الأكاديمية أولاً، ثم ارجع هنا.";
+      showMessage("سجّل الدخول من صفحة الأكاديمية أولاً، ثم ارجع هنا.");
       return;
     }
 
@@ -164,8 +168,7 @@ document.getElementById("paymentForm").addEventListener("submit", async function
     if (insertError) throw insertError;
     uploadedFilePath = null;
 
-    message.textContent =
-      "تم إرسال طلبك بنجاح. سيتم مراجعة التحويل وتفعيل الاشتراك بعد التأكد من الدفع.";
+    showMessage("تم إرسال طلبك بنجاح. سيتم مراجعة التحويل وتفعيل الاشتراك بعد التأكد من الدفع.");
 
     document.getElementById("paymentForm").reset();
 
@@ -177,7 +180,7 @@ document.getElementById("paymentForm").addEventListener("submit", async function
         .remove([uploadedFilePath]);
       if (cleanupError) console.error("Receipt cleanup failed:", cleanupError);
     }
-    message.textContent = "حصل خطأ أثناء الإرسال: " + error.message;
+    showMessage("حصل خطأ أثناء الإرسال: " + error.message);
   } finally {
     button.disabled = false;
   }
