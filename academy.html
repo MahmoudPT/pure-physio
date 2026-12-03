@@ -233,8 +233,9 @@ footer p{color:var(--muted);font-size:13px}
 }
 
 /* PURE PHYSIO LEARNING HUB */
-.learning-hub{background:#071a2e}
+.learning-hub{background:#071a2e;text-align:left}
 .hub-intro{max-width:760px;margin:0 auto 28px;text-align:center;color:var(--muted)}
+#learningHub .section-title,#learningHub .hub-panel,#learningHub .hub-card,#learningHub .case-card{text-align:left}
 .hub-tools{display:grid;grid-template-columns:1fr;gap:12px;margin:22px 0}
 .hub-search{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #31546b;background:#102b43;color:white;font:inherit}
 .hub-filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
@@ -296,7 +297,7 @@ footer p{color:var(--muted);font-size:13px}
       <div class="nav-links" id="navLinks">
         <a href="index.html">الموقع الرئيسي</a>
         <a href="#features">مميزات الأكاديمية</a>
-        <a href="#learningHub">موسوعة العلاج الطبيعي</a>
+        <a href="#learningHub">Physical Therapy Knowledge Hub</a>
         <a href="#courses">المحاضرات</a>
         <a href="#quiz">الاختبارات</a>
         <a href="#pricing">باقات الأكاديمية</a>
@@ -314,7 +315,7 @@ footer p{color:var(--muted);font-size:13px}
     <div class="tag">PURE PHYSIO ACADEMY</div>
     <h1>طوّر مستواك في <span>العلاج الطبيعي</span></h1>
     <p>
-      منصتك التعليمية لمساعدتك على فهم المحاضرات،
+      منصتك Learning لمساعدتك على فهم المحاضرات،
       مراجعة المعلومات الطبية، والتدرب على الأسئلة
       والاختبارات بطريقة منظمة وسهلة.
     </p>
@@ -362,8 +363,8 @@ footer p{color:var(--muted);font-size:13px}
 <section id="courses" style="background:#091f34">
   <div class="container">
     <div class="section-title">
-      <h2>المكتبة <span>التعليمية</span></h2>
-      <p>ابدأ رحلتك التعليمية من هنا</p>
+      <h2>المكتبة <span>Learning</span></h2>
+      <p>ابدأ رحلتك Learning out of هنا</p>
     </div>
 
     <div class="search-area">
@@ -476,12 +477,12 @@ footer p{color:var(--muted);font-size:13px}
       <div style="color:var(--teal);font-size:13px">
         FREE SAMPLE QUIZ
       </div>
-      <div id="questionNumber">السؤال 1 من 3</div>
+      <div id="questionNumber">Question 1 out of 3</div>
       <div class="quiz-question" id="questionText"></div>
       <div id="options"></div>
       <div class="quiz-result" id="quizResult"></div>
       <button class="btn primary" id="nextBtn" onclick="nextQuestion()">
-        السؤال التالي
+        Question Next
       </button>
     </div>
   </div>
@@ -500,7 +501,7 @@ footer p{color:var(--muted);font-size:13px}
         <h3>الخطة المجانية</h3>
         <div class="price">0 <small>جنيه</small></div>
         <ul>
-          <li>نماذج من الملخصات</li>
+          <li>نماذج out of الملخصات</li>
           <li>أسئلة تجريبية</li>
           <li>التعرف على الأكاديمية</li>
         </ul>
@@ -514,7 +515,7 @@ footer p{color:var(--muted);font-size:13px}
         <div class="price">اشتراك شهري</div>
         <ul>
           <li>ملخصات المحاضرات الكاملة</li>
-          <li>شرح المواد التعليمية</li>
+          <li>شرح المواد Learning</li>
           <li>بنك أسئلة متنوع</li>
           <li>اختبارات ومراجعات</li>
           <li>محتوى إضافي للأعضاء</li>
@@ -534,80 +535,80 @@ footer p{color:var(--muted);font-size:13px}
 </main>
 
 
-<section id="learningHub" class="learning-hub">
+<section id="learningHub" class="learning-hub" lang="en" dir="ltr">
  <div class="container">
-  <div class="section-title"><h2>موسوعة العلاج الطبيعي <span>التعليمية</span></h2><p>مكتبة منظمة للمذاكرة والمراجعة وبناء أساس علمي قوي</p></div>
-  <p class="hub-intro">استكشف فروع العلاج الطبيعي والعلوم الأساسية، وابحث داخل الموضوعات، وافتح الملخصات التعليمية. المحتوى هنا للمذاكرة العامة وليس لتشخيص الحالات أو وضع خطط علاج فردية.</p>
+  <div class="section-title"><h2>Physical Therapy Knowledge Hub <span>Learning</span></h2><p>A structured library for study, revision, and building a strong scientific foundation.</p></div>
+  <p class="hub-intro">استكشف فروع العلاج الطبيعي والعلوم الأساسية، وابحث داخل الموضوعات، وView Summaryات Learning. المحتوى هنا للمذاكرة العامة وليس لتشخيص الحالات أو وضع خطط علاج فردية.</p>
   <div class="hub-tools">
-   <input class="hub-search" id="hubSearch" type="search" placeholder="ابحث بالعربي أو English عن موضوع...">
+   <input class="hub-search" id="hubSearch" type="search" placeholder="Search topics in English...">
    <div class="hub-filters" id="hubFilters">
-    <button class="hub-filter active" data-hub-filter="all">كل المجالات</button>
-    <button class="hub-filter" data-hub-filter="anatomy">تشريح ووظائف</button>
-    <button class="hub-filter" data-hub-filter="assessment">تقييم وفحص</button>
-    <button class="hub-filter" data-hub-filter="clinical">تخصصات سريرية</button>
-    <button class="hub-filter" data-hub-filter="science">علوم وأبحاث</button>
+    <button class="hub-filter active" data-hub-filter="all">All Categories</button>
+    <button class="hub-filter" data-hub-filter="anatomy">Anatomy & Physiology</button>
+    <button class="hub-filter" data-hub-filter="assessment">Assessment</button>
+    <button class="hub-filter" data-hub-filter="clinical">Clinical Specialties</button>
+    <button class="hub-filter" data-hub-filter="science">Science & Research</button>
    </div>
   </div>
   <div class="hub-grid" id="hubGrid">
-   <article class="hub-card" data-hub-category="anatomy"><span class="hub-tag">ANATOMY</span><h3>Musculoskeletal Anatomy</h3><p>العظام والمفاصل والعضلات والأنسجة الضامة وعلاقاتها الوظيفية.</p><details><summary>افتح الملخص</summary><p>ابدأ بمستويات تنظيم الجسم، ثم أنواع العظام والمفاصل، واتجاهات الحركة والمستويات التشريحية. اربط كل عضلة بمنشئها ومرتكزها ووظيفتها وتعصيبها، مع فهم أن الوظيفة تتغير حسب وضع المفصل والحركة.</p><ul><li>Bone landmarks وjoint classification</li><li>Origin, insertion, action, innervation</li><li>Planes and axes of movement</li></ul></details></article>
-   <article class="hub-card" data-hub-category="anatomy"><span class="hub-tag">NEUROANATOMY</span><h3>Neuroanatomy</h3><p>تركيب الجهاز العصبي المركزي والطرفي والمسارات العصبية.</p><details><summary>افتح الملخص</summary><p>راجع المخ والمخيخ وجذع الدماغ والحبل الشوكي والأعصاب الطرفية. افهم الفرق بين sensory وmotor pathways، ومبادئ dermatomes وmyotomes والمنعكسات.</p><ul><li>CNS vs PNS</li><li>Ascending and descending tracts</li><li>Dermatome, myotome, reflex</li></ul></details></article>
-   <article class="hub-card" data-hub-category="anatomy"><span class="hub-tag">PHYSIOLOGY</span><h3>Human Physiology</h3><p>كيف تعمل أجهزة الجسم وتحافظ على الاتزان الداخلي.</p><details><summary>افتح الملخص</summary><p>ادرس homeostasis وآليات التغذية الراجعة، ووظائف الجهاز العصبي والعضلي والقلبي والتنفسي. ركز على العلاقة بين تركيب العضو ووظيفته بدل الحفظ المنفصل.</p><ul><li>Homeostasis and feedback</li><li>Cell membrane and transport</li><li>Muscle contraction basics</li></ul></details></article>
-   <article class="hub-card" data-hub-category="anatomy"><span class="hub-tag">BIOMECHANICS</span><h3>Biomechanics & Kinesiology</h3><p>القوى والعزوم والرافعات وتحليل الحركة البشرية.</p><details><summary>افتح الملخص</summary><p>تعرف على force وtorque وmoment arm ومركز الثقل وقاعدة الارتكاز. ميّز بين الحركة الخطية والزاوية، وافهم أنواع الروافع وعلاقتها بالأداء الحركي.</p><ul><li>Newton's laws</li><li>Torque and lever systems</li><li>Gait cycle overview</li></ul></details></article>
-   <article class="hub-card" data-hub-category="assessment"><span class="hub-tag">ASSESSMENT</span><h3>Patient Assessment</h3><p>مبادئ أخذ التاريخ المرضي والفحص المنظم.</p><details><summary>افتح الملخص</summary><p>يشمل التقييم جمع التاريخ، وتحديد الشكوى والأهداف، والملاحظة، والفحص المناسب، وتوثيق النتائج. يجب اختيار الاختبارات بناءً على السؤال السريري وكفاءة الممارس وسلامة الشخص.</p><ul><li>Subjective and objective examination</li><li>Observation and functional assessment</li><li>Documentation and goal setting</li></ul></details></article>
-   <article class="hub-card" data-hub-category="assessment"><span class="hub-tag">MEASUREMENT</span><h3>ROM & Muscle Testing</h3><p>مفاهيم قياس مدى الحركة والقوة العضلية.</p><details><summary>افتح الملخص</summary><p>راجع الفرق بين active وpassive range of motion، ومبادئ القياس الموحد، ومقياس القوة العضلية اليدوي. النتائج تتأثر بوضعية الاختبار والتعليمات وخبرة الفاحص.</p><ul><li>Goniometry principles</li><li>MMT grading concepts</li><li>Reliability and measurement error</li></ul></details></article>
-   <article class="hub-card" data-hub-category="assessment"><span class="hub-tag">CLINICAL REASONING</span><h3>Clinical Reasoning</h3><p>تنظيم المعلومات وبناء فرضيات تعليمية قابلة للمراجعة.</p><details><summary>افتح الملخص</summary><p>اجمع المعلومات ذات الصلة، وحدد ما تعرفه وما لا تعرفه، وفكر في التفسيرات المحتملة، ثم اختر التقييم المناسب وفق الإرشادات والإشراف المهني. لا يعتمد القرار على اختبار منفرد.</p><ul><li>Problem list</li><li>Hypothesis generation</li><li>Reassessment and outcome measures</li></ul></details></article>
-   <article class="hub-card" data-hub-category="clinical"><span class="hub-tag">MSK</span><h3>Musculoskeletal Physiotherapy</h3><p>مبادئ دراسة مشكلات العضلات والمفاصل والعظام.</p><details><summary>افتح الملخص</summary><p>تعرف على المفاهيم العامة للألم والوظيفة والحركة، وأنماط مشكلات العمود الفقري والأطراف. يختلف التقييم والتأهيل باختلاف التشخيص والسياق الصحي ولا توجد خطة واحدة تناسب الجميع.</p><ul><li>Spine and peripheral joints</li><li>Load management concepts</li><li>Function-focused rehabilitation</li></ul></details></article>
-   <article class="hub-card" data-hub-category="clinical"><span class="hub-tag">NEURO PT</span><h3>Neurological Rehabilitation</h3><p>مبادئ الحركة والاتزان والوظائف العصبية.</p><details><summary>افتح الملخص</summary><p>ادرس التحكم الحركي والتوازن والتناسق والتعلم الحركي، وتأثير الحالات العصبية على النشاط والمشاركة. ركز على التقييم الوظيفي والأهداف الفردية والعمل ضمن فريق الرعاية.</p><ul><li>Motor control and motor learning</li><li>Balance and coordination</li><li>Functional outcome measures</li></ul></details></article>
-   <article class="hub-card" data-hub-category="clinical"><span class="hub-tag">CARDIOPULMONARY</span><h3>Cardiopulmonary PT</h3><p>مبادئ القلب والرئتين والتحمل والنشاط البدني.</p><details><summary>افتح الملخص</summary><p>راجع تشريح ووظائف القلب والرئتين، ومفاهيم التهوية والتروية وتبادل الغازات والاستجابة للمجهود. متابعة العلامات الحيوية وموانع التمرين تتطلب تدريبًا وإشرافًا مناسبين.</p><ul><li>Ventilation and perfusion</li><li>Exercise response</li><li>Monitoring and safety concepts</li></ul></details></article>
-   <article class="hub-card" data-hub-category="clinical"><span class="hub-tag">PEDIATRIC PT</span><h3>Pediatric Physiotherapy</h3><p>النمو الحركي ومراحل التطور ومبادئ التعامل مع الأطفال.</p><details><summary>افتح الملخص</summary><p>تعرف على milestones والتطور الحركي والتوازن والتناسق، مع مراعاة الاختلاف الطبيعي بين الأطفال. أي قلق نمائي يحتاج تقييمًا مناسبًا من مختص مؤهل.</p><ul><li>Gross and fine motor development</li><li>Developmental milestones</li><li>Family-centered care</li></ul></details></article>
-   <article class="hub-card" data-hub-category="clinical"><span class="hub-tag">SPORTS PT</span><h3>Sports Physiotherapy</h3><p>مبادئ الأداء البدني والعودة الآمنة للنشاط.</p><details><summary>افتح الملخص</summary><p>ادرس متطلبات الرياضة، والحمل التدريبي، والتعافي، ومفاهيم الوقاية وإعادة التأهيل. قرار العودة للرياضة متعدد العوامل ويحتاج تقييمًا متخصصًا، وليس مجرد اختفاء الألم.</p><ul><li>Training load concepts</li><li>Strength and conditioning basics</li><li>Return-to-sport decision principles</li></ul></details></article>
-   <article class="hub-card" data-hub-category="clinical"><span class="hub-tag">GERIATRIC PT</span><h3>Geriatric Physiotherapy</h3><p>الحركة والاتزان والوظيفة مع التقدم في العمر.</p><details><summary>افتح الملخص</summary><p>تعرف على التغيرات المرتبطة بالعمر ومفاهيم القوة والاتزان وخطر السقوط والاستقلال الوظيفي. يجب مراعاة الأمراض المصاحبة والأدوية والبيئة المنزلية.</p><ul><li>Age-related changes</li><li>Balance and falls prevention</li><li>Functional independence</li></ul></details></article>
-   <article class="hub-card" data-hub-category="clinical"><span class="hub-tag">THERAPEUTIC EXERCISE</span><h3>Therapeutic Exercise</h3><p>مبادئ التمرين والقوة والتحمل والمرونة.</p><details><summary>افتح الملخص</summary><p>راجع أنواع الانقباض العضلي، ومبادئ التدرج والحمل والتكرار والراحة والتكيف. اختيار التمرين وجرعته يعتمد على التقييم والأهداف والحالة الصحية.</p><ul><li>Isometric, concentric, eccentric</li><li>Strength, endurance, flexibility</li><li>Progression and adaptation</li></ul></details></article>
-   <article class="hub-card" data-hub-category="clinical"><span class="hub-tag">ELECTROTHERAPY</span><h3>Electrotherapy & Physical Agents</h3><p>مقدمة علمية عن الوسائل الفيزيائية واستخداماتها وحدودها.</p><details><summary>افتح الملخص</summary><p>تعرف على المفاهيم الفيزيائية الأساسية للتيار والتحفيز الكهربائي والحرارة والبرودة والموجات فوق الصوتية. يلزم التدريب على فحص موانع الاستخدام واتباع بروتوكولات المؤسسة قبل التطبيق.</p><ul><li>Basic electrical principles</li><li>Thermal and non-thermal effects</li><li>Contraindications and precautions</li></ul></details></article>
-   <article class="hub-card" data-hub-category="clinical"><span class="hub-tag">MANUAL THERAPY</span><h3>Manual Therapy</h3><p>مفاهيم الحركة المفصلية والأنسجة والتعامل اليدوي.</p><details><summary>افتح الملخص</summary><p>ادرس المصطلحات الأساسية للحركة المفصلية والأنسجة الرخوة، وأهمية الموافقة والتواصل والفحص قبل أي تدخل. التقنيات العملية تحتاج تدريبًا مباشرًا وإشرافًا ولا تكفي المقالات لتعلم تنفيذها.</p><ul><li>Joint mobility terminology</li><li>Soft tissue concepts</li><li>Consent, screening and supervision</li></ul></details></article>
-   <article class="hub-card" data-hub-category="science"><span class="hub-tag">RESEARCH</span><h3>Evidence-Based Practice</h3><p>دمج الدليل العلمي وخبرة المختص واحتياجات المريض.</p><details><summary>افتح الملخص</summary><p>تعرف على صياغة سؤال PICO، والبحث عن الدراسات، وتقييم جودة الدليل، وفهم النتائج وتطبيقها مع مراعاة تفضيلات الشخص والسياق.</p><ul><li>PICO questions</li><li>Study design and bias</li><li>Clinical guidelines and shared decisions</li></ul></details></article>
-   <article class="hub-card" data-hub-category="science"><span class="hub-tag">STATISTICS</span><h3>Medical Statistics</h3><p>مفاهيم أساسية لفهم الأبحاث والنتائج.</p><details><summary>افتح الملخص</summary><p>راجع المتوسط والوسيط والانحراف المعياري والاحتمالات وفواصل الثقة وقيم p. الدلالة الإحصائية لا تعني دائمًا أهمية سريرية.</p><ul><li>Descriptive statistics</li><li>Confidence intervals</li><li>Sensitivity and specificity</li></ul></details></article>
-   <article class="hub-card" data-hub-category="science"><span class="hub-tag">PROFESSIONAL PRACTICE</span><h3>Ethics & Professionalism</h3><p>الخصوصية والموافقة والتوثيق والعمل ضمن حدود الكفاءة.</p><details><summary>افتح الملخص</summary><p>احترم سرية المعلومات وحق الشخص في اتخاذ القرار، واطلب الموافقة المستنيرة، ووثق بوضوح، واطلب الإشراف أو الإحالة عندما تتجاوز الحالة نطاق كفاءتك.</p><ul><li>Consent and confidentiality</li><li>Scope of practice</li><li>Communication and documentation</li></ul></details></article>
-   <article class="hub-card" data-hub-category="science"><span class="hub-tag">ANATOMICAL PALPATION</span><h3>Surface Anatomy</h3><p>المعالم التشريحية السطحية وعلاقتها بالفحص.</p><details><summary>افتح الملخص</summary><p>تعلم أسماء المعالم العظمية والعضلية ومبادئ تحديدها لأغراض تعليمية. التطبيق العملي يتطلب احترام الخصوصية والموافقة والتدريب تحت إشراف.</p><ul><li>Surface landmarks</li><li>Regional anatomy</li><li>Professional consent and dignity</li></ul></details></article>
-   <article class="hub-card" data-hub-category="science"><span class="hub-tag">GAIT</span><h3>Gait Analysis</h3><p>مراحل المشي وملاحظة الأنماط الحركية.</p><details><summary>افتح الملخص</summary><p>راجع stance وswing phases، ومراكز الحركة الرئيسية، والعوامل التي تؤثر في السرعة وطول الخطوة والتماثل. وصف نمط المشي لا يكفي وحده لتحديد التشخيص.</p><ul><li>Gait cycle terminology</li><li>Spatial and temporal parameters</li><li>Observation and functional context</li></ul></details></article>
+   <article class="hub-card" data-hub-category="anatomy"><span class="hub-tag">ANATOMY</span><h3>Musculoskeletal Anatomy</h3><p>Bones, joints, muscles, connective tissues, and their functional relationships.</p><details><summary>View Summary</summary><p>Start with the levels of body organization, then review bone and joint types, movement directions, and anatomical planes. Link each muscle to its origin, insertion, action, and innervation, remembering that function varies with joint position and movement.</p><ul><li>Bone landmarks وjoint classification</li><li>Origin, insertion, action, innervation</li><li>Planes and axes of movement</li></ul></details></article>
+   <article class="hub-card" data-hub-category="anatomy"><span class="hub-tag">NEUROANATOMY</span><h3>Neuroanatomy</h3><p>Structure of the central and peripheral nervous systems and neural pathways.</p><details><summary>View Summary</summary><p>Review the cerebrum, cerebellum, brainstem, spinal cord, and peripheral nerves. Understand sensory and motor pathways, dermatomes, myotomes, and reflexes.</p><ul><li>CNS vs PNS</li><li>Ascending and descending tracts</li><li>Dermatome, myotome, reflex</li></ul></details></article>
+   <article class="hub-card" data-hub-category="anatomy"><span class="hub-tag">PHYSIOLOGY</span><h3>Human Physiology</h3><p>How body systems function and maintain homeostasis.</p><details><summary>View Summary</summary><p>Study homeostasis, feedback mechanisms, and the functions of the nervous, muscular, cardiovascular, and respiratory systems. Focus on the relationship between structure and function rather than isolated memorization.</p><ul><li>Homeostasis and feedback</li><li>Cell membrane and transport</li><li>Muscle contraction basics</li></ul></details></article>
+   <article class="hub-card" data-hub-category="anatomy"><span class="hub-tag">BIOMECHANICS</span><h3>Biomechanics & Kinesiology</h3><p>Forces, torque, levers, and human movement analysis.</p><details><summary>View Summary</summary><p>Learn about force, torque, moment arm, center of gravity, and base of support. Distinguish linear from angular motion and understand lever types and their relationship to movement performance.</p><ul><li>Newton's laws</li><li>Torque and lever systems</li><li>Gait cycle overview</li></ul></details></article>
+   <article class="hub-card" data-hub-category="assessment"><span class="hub-tag">ASSESSMENT</span><h3>Patient Assessment</h3><p>Principles of patient history-taking and structured examination.</p><details><summary>View Summary</summary><p>Assessment includes history-taking, identifying the main concern and goals, observation, appropriate examination, and documentation. Tests should be selected according to the clinical question, practitioner competence, and patient safety.</p><ul><li>Subjective and objective examination</li><li>Observation and functional assessment</li><li>Documentation and goal setting</li></ul></details></article>
+   <article class="hub-card" data-hub-category="assessment"><span class="hub-tag">MEASUREMENT</span><h3>ROM & Muscle Testing</h3><p>Concepts of measuring range of motion and muscle strength.</p><details><summary>View Summary</summary><p>Review active versus passive range of motion, standardized measurement principles, and manual muscle testing. Results can be affected by test position, instructions, and examiner experience.</p><ul><li>Goniometry principles</li><li>MMT grading concepts</li><li>Reliability and measurement error</li></ul></details></article>
+   <article class="hub-card" data-hub-category="assessment"><span class="hub-tag">CLINICAL REASONING</span><h3>Clinical Reasoning</h3><p>Organizing information and developing testable learning hypotheses.</p><details><summary>View Summary</summary><p>Gather relevant information, identify what is known and unknown, consider possible explanations, and select an appropriate assessment within professional guidance and supervision. Decisions should not rely on a single test.</p><ul><li>Problem list</li><li>Hypothesis generation</li><li>Reassessment and outcome measures</li></ul></details></article>
+   <article class="hub-card" data-hub-category="clinical"><span class="hub-tag">MSK</span><h3>Musculoskeletal Physiotherapy</h3><p>Principles of studying muscle, joint, and bone conditions.</p><details><summary>View Summary</summary><p>Explore general concepts of pain, function, and movement, as well as patterns involving the spine and limbs. Assessment and rehabilitation vary by diagnosis and health context; one plan does not fit everyone.</p><ul><li>Spine and peripheral joints</li><li>Load management concepts</li><li>Function-focused rehabilitation</li></ul></details></article>
+   <article class="hub-card" data-hub-category="clinical"><span class="hub-tag">NEURO PT</span><h3>Neurological Rehabilitation</h3><p>Principles of movement, balance, and neurological function.</p><details><summary>View Summary</summary><p>Study motor control, balance, coordination, motor learning, and how neurological conditions affect activity and participation. Focus on functional assessment, individual goals, and teamwork.</p><ul><li>Motor control and motor learning</li><li>Balance and coordination</li><li>Functional outcome measures</li></ul></details></article>
+   <article class="hub-card" data-hub-category="clinical"><span class="hub-tag">CARDIOPULMONARY</span><h3>Cardiopulmonary PT</h3><p>Principles of the heart, lungs, endurance, and physical activity.</p><details><summary>View Summary</summary><p>راجع Anatomy & Physiology القلب والرئتين، ومفاهيم التهوية والتروية وتبادل الغازات والاستجابة للمجهود. متابعة العلامات الحيوية وموانع التمرين تتطلب تدريبًا وإشرافًا مناسبين.</p><ul><li>Ventilation and perfusion</li><li>Exercise response</li><li>Monitoring and safety concepts</li></ul></details></article>
+   <article class="hub-card" data-hub-category="clinical"><span class="hub-tag">PEDIATRIC PT</span><h3>Pediatric Physiotherapy</h3><p>Motor development, developmental milestones, and principles of working with children.</p><details><summary>View Summary</summary><p>Learn about developmental milestones, motor development, balance, and coordination while recognizing normal variation among children. Developmental concerns require assessment by a qualified professional.</p><ul><li>Gross and fine motor development</li><li>Developmental milestones</li><li>Family-centered care</li></ul></details></article>
+   <article class="hub-card" data-hub-category="clinical"><span class="hub-tag">SPORTS PT</span><h3>Sports Physiotherapy</h3><p>Principles of physical performance and safe return to activity.</p><details><summary>View Summary</summary><p>Study sport demands, training load, recovery, prevention, and rehabilitation concepts. Return-to-sport decisions involve multiple factors and require specialist assessment, not simply the absence of pain.</p><ul><li>Training load concepts</li><li>Strength and conditioning basics</li><li>Return-to-sport decision principles</li></ul></details></article>
+   <article class="hub-card" data-hub-category="clinical"><span class="hub-tag">GERIATRIC PT</span><h3>Geriatric Physiotherapy</h3><p>Movement, balance, and function across the aging process.</p><details><summary>View Summary</summary><p>Explore age-related changes, strength, balance, falls risk, and functional independence. Comorbidities, medications, and the home environment should also be considered.</p><ul><li>Age-related changes</li><li>Balance and falls prevention</li><li>Functional independence</li></ul></details></article>
+   <article class="hub-card" data-hub-category="clinical"><span class="hub-tag">THERAPEUTIC EXERCISE</span><h3>Therapeutic Exercise</h3><p>Principles of exercise, strength, endurance, and flexibility.</p><details><summary>View Summary</summary><p>Review muscle contraction types and the principles of progression, loading, repetitions, rest, and adaptation. Exercise selection and dosage depend on assessment, goals, and health status.</p><ul><li>Isometric, concentric, eccentric</li><li>Strength, endurance, flexibility</li><li>Progression and adaptation</li></ul></details></article>
+   <article class="hub-card" data-hub-category="clinical"><span class="hub-tag">ELECTROTHERAPY</span><h3>Electrotherapy & Physical Agents</h3><p>An introduction to physical agents, their applications, and limitations.</p><details><summary>View Summary</summary><p>Learn the basic physical principles of current, electrical stimulation, heat, cold, and ultrasound. Training in screening for contraindications and following institutional protocols is required before application.</p><ul><li>Basic electrical principles</li><li>Thermal and non-thermal effects</li><li>Contraindications and precautions</li></ul></details></article>
+   <article class="hub-card" data-hub-category="clinical"><span class="hub-tag">MANUAL THERAPY</span><h3>Manual Therapy</h3><p>Concepts of joint motion, tissues, and hands-on approaches.</p><details><summary>View Summary</summary><p>Study basic joint-motion and soft-tissue terminology, and the importance of consent, communication, and screening before any intervention. Practical techniques require hands-on training and supervision; articles alone are not sufficient to learn their application.</p><ul><li>Joint mobility terminology</li><li>Soft tissue concepts</li><li>Consent, screening and supervision</li></ul></details></article>
+   <article class="hub-card" data-hub-category="science"><span class="hub-tag">RESEARCH</span><h3>Evidence-Based Practice</h3><p>دمج الدليل العلمي وخبرة المختص واحتياجات المريض.</p><details><summary>View Summary</summary><p>تعرف على صياغة سؤال PICO، والبحث عن الدراسات، وتقييم جودة الدليل، وفهم النتائج وتطبيقها مع مراعاة تفضيلات الشخص والسياق.</p><ul><li>PICO questions</li><li>Study design and bias</li><li>Clinical guidelines and shared decisions</li></ul></details></article>
+   <article class="hub-card" data-hub-category="science"><span class="hub-tag">STATISTICS</span><h3>Medical Statistics</h3><p>مفاهيم أساسية لفهم الأبحاث والنتائج.</p><details><summary>View Summary</summary><p>راجع المتوسط والوسيط والانحراف المعياري والاحتمالات وفواصل الثقة وقيم p. الدلالة الإحصائية لا تعني دائمًا أهمية سريرية.</p><ul><li>Descriptive statistics</li><li>Confidence intervals</li><li>Sensitivity and specificity</li></ul></details></article>
+   <article class="hub-card" data-hub-category="science"><span class="hub-tag">PROFESSIONAL PRACTICE</span><h3>Ethics & Professionalism</h3><p>الخصوصية والموافقة والتوثيق والعمل ضout of حدود الكفاءة.</p><details><summary>View Summary</summary><p>احترم سرية المعلومات وحق الشخص في اتخاذ القرار، واطلب الموافقة المستنيرة، ووثق بوضوح، واطلب الإشراف أو الإحالة عندما تتجاوز الحالة نطاق كفاءتك.</p><ul><li>Consent and confidentiality</li><li>Scope of practice</li><li>Communication and documentation</li></ul></details></article>
+   <article class="hub-card" data-hub-category="science"><span class="hub-tag">ANATOMICAL PALPATION</span><h3>Surface Anatomy</h3><p>المعالم التشريحية السطحية وعلاقتها بالفحص.</p><details><summary>View Summary</summary><p>تعلم أسماء المعالم العظمية والعضلية ومبادئ تحديدها لأغراض تعليمية. التطبيق العملي يتطلب احترام الخصوصية والموافقة والتدريب تحت إشراف.</p><ul><li>Surface landmarks</li><li>Regional anatomy</li><li>Professional consent and dignity</li></ul></details></article>
+   <article class="hub-card" data-hub-category="science"><span class="hub-tag">GAIT</span><h3>Gait Analysis</h3><p>مراحل المشي وملاحظة الأنماط الحركية.</p><details><summary>View Summary</summary><p>راجع stance وswing phases، ومراكز الحركة الرئيسية، والعوامل التي تؤثر في السرعة وطول الخطوة والتماثل. وصف نمط المشي لا يكفي وحده لتحديد التشخيص.</p><ul><li>Gait cycle terminology</li><li>Spatial and temporal parameters</li><li>Observation and functional context</li></ul></details></article>
   </div>
   <p class="hub-empty" id="hubEmpty">لا توجد موضوعات مطابقة. جرّب كلمة بحث أخرى.</p>
 
   <div class="hub-two">
    <div class="hub-panel"><h3>قاموس مصطلحات العلاج الطبيعي</h3><p style="color:var(--muted);font-size:13px">ابحث عن المصطلح الإنجليزي أو العربي.</p><input id="glossarySearch" type="search" placeholder="مثال: Flexion أو ثني"><div class="glossary-list" id="glossaryList"></div></div>
-   <div class="hub-panel"><h3>بطاقات المراجعة السريعة</h3><p style="color:var(--muted);font-size:13px">اختبر تذكرك للمفاهيم الأساسية.</p><div class="study-card" id="flashcard"><strong id="flashcardText">ما المقصود بـ Homeostasis؟</strong></div><div class="hub-actions"><button type="button" id="flipFlashcard">إظهار الإجابة</button><button type="button" class="secondary-hub" id="nextFlashcard">البطاقة التالية</button></div><p id="flashcardCount" style="color:var(--muted);font-size:12px;margin-top:10px"></p></div>
+   <div class="hub-panel"><h3>بطاقات المراجعة السريعة</h3><p style="color:var(--muted);font-size:13px">اختبر تذكرك للمفاهيم الأساسية.</p><div class="study-card" id="flashcard"><strong id="flashcardText">What is homeostasis?</strong></div><div class="hub-actions"><button type="button" id="flipFlashcard">Show Answer</button><button type="button" class="secondary-hub" id="nextFlashcard">الCard Nextة</button></div><p id="flashcardCount" style="color:var(--muted);font-size:12px;margin-top:10px"></p></div>
   </div>
 
-  <div class="hub-panel" style="margin-top:18px"><h3>اختبار سريع في أساسيات العلاج الطبيعي</h3><p style="color:var(--muted);font-size:13px">أسئلة تعليمية قصيرة مع توضيح الإجابة.</p><div id="hubQuizQuestion" style="font-weight:bold;margin:12px 0"></div><div id="hubQuizOptions"></div><div class="quiz-feedback" id="hubQuizFeedback" aria-live="polite"></div><div class="hub-actions" style="margin-top:12px"><button type="button" id="hubQuizNext">السؤال التالي</button></div></div>
+  <div class="hub-panel" style="margin-top:18px"><h3>اختبار سريع في أساسيات العلاج الطبيعي</h3><p style="color:var(--muted);font-size:13px">أسئلة تعليمية قصيرة مع توضيح الإجابة.</p><div id="hubQuizQuestion" style="font-weight:bold;margin:12px 0"></div><div id="hubQuizOptions"></div><div class="quiz-feedback" id="hubQuizFeedback" aria-live="polite"></div><div class="hub-actions" style="margin-top:12px"><button type="button" id="hubQuizNext">Question Next</button></div></div>
 
   <div class="hub-two" style="margin-top:18px">
    <div class="hub-panel"><h3>مخطط المذاكرة الشخصي</h3><p style="color:var(--muted);font-size:13px">أضف الموضوعات التي تريد مذاكرتها وتابع إنجازك على هذا الجهاز.</p><form id="studyTaskForm" style="display:flex;gap:8px;flex-wrap:wrap"><input id="studyTaskInput" maxlength="100" required placeholder="مثال: مراجعة عضلات الكتف" style="flex:1;min-width:180px"><button type="submit" class="btn primary">إضافة</button></form><div id="studyTaskList" style="display:grid;gap:8px;margin-top:12px"></div><p id="studyTaskProgress" style="color:var(--teal);font-size:12px;margin-top:10px"></p></div>
-   <div class="hub-panel"><h3>ملاحظاتي الدراسية</h3><p style="color:var(--muted);font-size:13px">اكتب نقاط المراجعة المهمة؛ تُحفظ محليًا على نفس المتصفح.</p><textarea id="studyNotes" rows="6" maxlength="5000" placeholder="اكتب ملاحظاتك هنا..." style="width:100%;margin-top:10px;padding:12px;border-radius:9px;border:1px solid #31546b;background:#0a2035;color:white;font:inherit;resize:vertical"></textarea><p id="studyNotesStatus" style="color:var(--muted);font-size:12px;margin-top:7px">لا تكتب بيانات شخصية أو معلومات مرضى.</p></div>
+   <div class="hub-panel"><h3>ملاحظاتي الدراسية</h3><p style="color:var(--muted);font-size:13px">اكتب نقاط المراجعة المهمة؛ تُحفظ محليًا على نفس المتصفح.</p><textarea id="studyNotes" rows="6" maxlength="5000" placeholder="اكتب Your Notes هنا..." style="width:100%;margin-top:10px;padding:12px;border-radius:9px;border:1px solid #31546b;background:#0a2035;color:white;font:inherit;resize:vertical"></textarea><p id="studyNotesStatus" style="color:var(--muted);font-size:12px;margin-top:7px">لا تكتب بيانات شخصية أو معلومات مرضى.</p></div>
   </div>
 
 
   <div class="hub-panel" style="margin-top:18px" id="clinicalCases">
-   <h3>مكتبة الحالات التعليمية</h3>
-   <p style="color:var(--muted);font-size:13px">سيناريوهات افتراضية لتدريب التفكير السريري وربط العلوم الأساسية بالتقييم. ليست تشخيصًا أو وصفة علاجية.</p>
+   <h3>مكتبة الحالات Learning</h3>
+   <p style="color:var(--muted);font-size:13px">Fictional scenarios for practicing clinical reasoning and connecting basic sciences with assessment. These are not diagnoses or treatment prescriptions.</p>
    <div class="case-grid">
-    <article class="case-card"><h4>حالة تعليمية 1 — ألم أسفل الظهر</h4><p>شخص افتراضي يعمل لفترات طويلة في وضع الجلوس ويذكر وجود ألم متكرر أسفل الظهر يؤثر في بعض أنشطته اليومية.</p><details><summary>أسئلة للنقاش</summary><ul><li>ما المعلومات الإضافية التي ينبغي جمعها في التاريخ المرضي؟</li><li>ما الفرق بين وصف الأعراض وتحديد التشخيص؟</li><li>ما العلامات التي تستدعي إحالة طبية عاجلة وفق البروتوكولات المعتمدة؟</li><li>كيف يمكن توثيق تأثير المشكلة على الوظيفة؟</li></ul></details></article>
-    <article class="case-card"><h4>حالة تعليمية 2 — اتزان ومشي</h4><p>شخص افتراضي كبير في السن يذكر شعوره بعدم الثبات أثناء المشي ويقلل خروجه من المنزل خوفًا من السقوط.</p><details><summary>أسئلة للنقاش</summary><ul><li>ما عناصر التاريخ المرضي والبيئة المنزلية المهمة؟</li><li>ما الفرق بين الاتزان الثابت والديناميكي؟</li><li>ما المقاييس الوظيفية التي يمكن دراستها تحت إشراف مختص؟</li><li>كيف تؤثر الأدوية والحالة الصحية العامة على التقييم؟</li></ul></details></article>
-    <article class="case-card"><h4>حالة تعليمية 3 — إصابة رياضية</h4><p>لاعب افتراضي يذكر حدوث ألم في الكاحل بعد نشاط رياضي، مع صعوبة في أداء بعض المهام المعتادة.</p><details><summary>أسئلة للنقاش</summary><ul><li>ما تفاصيل آلية الإصابة التي يجب توثيقها؟</li><li>لماذا لا يكفي اختبار واحد لتحديد طبيعة الإصابة؟</li><li>ما أهمية فحص الوظيفة ومقارنة النتائج بالسياق؟</li><li>متى تكون الإحالة للتقييم الطبي ضرورية؟</li></ul></details></article>
-    <article class="case-card"><h4>حالة تعليمية 4 — تأهيل عصبي</h4><p>شخص افتراضي بعد حدث عصبي لديه تحديات في التناسق الحركي وأداء بعض أنشطة الحياة اليومية.</p><details><summary>أسئلة للنقاش</summary><ul><li>ما الفرق بين impairment وactivity limitation وparticipation restriction؟</li><li>كيف نضع أهدافًا وظيفية قابلة للقياس؟</li><li>ما أهمية العمل ضمن فريق متعدد التخصصات؟</li><li>كيف نتابع التغير باستخدام مقاييس نتائج مناسبة؟</li></ul></details></article>
+    <article class="case-card"><h4>Case Study 1 — Low Back Pain</h4><p>A fictional person works in a seated position for long periods and reports recurring low back discomfort that affects some daily activities.</p><details><summary>Discussion Questions</summary><ul><li>What additional information should be collected in the patient history?</li><li>What is the difference between describing symptoms and establishing a diagnosis?</li><li>Which signs may require urgent medical referral under established protocols?</li><li>How can the impact on function be documented?</li></ul></details></article>
+    <article class="case-card"><h4>Case Study 2 — Balance and Gait</h4><p>A fictional older adult reports unsteadiness while walking and limits outings due to fear of falling.</p><details><summary>Discussion Questions</summary><ul><li>Which patient-history and home-environment factors are important?</li><li>What is the difference between static and dynamic balance?</li><li>Which functional measures can be studied under professional supervision?</li><li>How can medications and general health affect assessment?</li></ul></details></article>
+    <article class="case-card"><h4>Case Study 3 — Sports Injury</h4><p>A fictional athlete reports ankle pain after sports activity and difficulty performing some usual tasks.</p><details><summary>Discussion Questions</summary><ul><li>Which details of the injury mechanism should be documented?</li><li>Why is a single test insufficient to determine the nature of an injury?</li><li>Why is it important to assess function and interpret findings in context?</li><li>When is referral for medical assessment necessary?</li></ul></details></article>
+    <article class="case-card"><h4>Case Study 4 — Neurological Rehabilitation</h4><p>A fictional person following a neurological event has challenges with motor coordination and some daily activities.</p><details><summary>Discussion Questions</summary><ul><li>What is the difference between impairment, activity limitation, and participation restriction?</li><li>How can measurable functional goals be set?</li><li>Why is working within a multidisciplinary team important?</li><li>How can change be monitored using appropriate outcome measures?</li></ul></details></article>
    </div>
   </div>
   <div class="hub-panel" style="margin-top:18px" id="questionBank">
-   <h3>بنك أسئلة موسّع</h3>
-   <p style="color:var(--muted);font-size:13px">تدرّب على أسئلة من مواد مختلفة، واعرف تفسير الإجابة بعد الاختيار.</p>
-   <div class="bank-controls"><select id="bankSubject" aria-label="اختر المادة"><option value="all">كل المواد</option><option value="anatomy">Anatomy</option><option value="physiology">Physiology</option><option value="biomechanics">Biomechanics</option><option value="assessment">Assessment</option><option value="clinical">Clinical Sciences</option><option value="research">Research</option></select><button type="button" class="btn primary" id="bankStart">ابدأ الاختبار</button></div>
+   <h3>Expanded Question Bank</h3>
+   <p style="color:var(--muted);font-size:13px">Practice questions across different subjects and review the explanation after each answer.</p>
+   <div class="bank-controls"><select id="bankSubject" aria-label="Choose a subject"><option value="all">All Subjects</option><option value="anatomy">Anatomy</option><option value="physiology">Physiology</option><option value="biomechanics">Biomechanics</option><option value="assessment">Assessment</option><option value="clinical">Clinical Sciences</option><option value="research">Research</option></select><button type="button" class="btn primary" id="bankStart">Start Quiz</button></div>
    <div class="bank-progress"><span id="bankProgressBar"></span></div>
-   <p id="bankCounter" style="color:var(--muted);font-size:12px">اختَر المادة واضغط ابدأ.</p>
+   <p id="bankCounter" style="color:var(--muted);font-size:12px">Choose a subject and select Start Quiz.</p>
    <div id="bankQuestion" style="font-weight:bold;margin:14px 0"></div><div id="bankOptions"></div><p id="bankFeedback" class="quiz-feedback" aria-live="polite"></p>
-   <div class="hub-actions" style="margin-top:12px"><button type="button" id="bankNext" disabled>التالي</button><button type="button" class="secondary-hub" id="bankRestart">إعادة الاختبار</button></div>
+   <div class="hub-actions" style="margin-top:12px"><button type="button" id="bankNext" disabled>Next</button><button type="button" class="secondary-hub" id="bankRestart">Restart Quiz</button></div>
    <p id="bankScore" style="color:var(--teal);font-size:13px;margin-top:10px"></p>
   </div>
 
-  <p class="hub-disclaimer">المحتوى تعليمي عام للطلاب، وقد يحتاج إلى مراجعة وتحديث وفق المحاضرات والمراجع المعتمدة. لا تستخدمه لتشخيص نفسك أو غيرك أو لاتخاذ قرار علاجي دون تقييم وإشراف مختص مؤهل.</p>
+  <p class="hub-disclaimer">This is general educational content for students and may need review and updates against approved lectures and references. Do not use it to diagnose yourself or others or make treatment decisions without assessment and supervision by a qualified professional.</p>
  </div>
 </section>
 
@@ -718,7 +719,7 @@ function renderQuestion(){
   answered=false;
 
   document.getElementById('questionNumber').innerText=
-    'السؤال '+(questionIndex+1)+' من '+questions.length;
+    'Question '+(questionIndex+1)+' out of '+questions.length;
 
   document.getElementById('questionText').innerText=q.q;
   document.getElementById('quizResult').innerText='';
@@ -755,13 +756,13 @@ function selectAnswer(index,button){
   }else{
     button.classList.add('wrong');
     document.getElementById('quizResult').innerText=
-      'إجابة غير صحيحة. '+q.explanation;
+      'Incorrect. '+q.explanation;
   }
 
   const next=document.getElementById('nextBtn');
   next.style.display='inline-block';
   next.innerText=questionIndex===questions.length-1?
-    'عرض النتيجة':'السؤال التالي';
+    'عرض النتيجة':'Question Next';
 }
 
 function nextQuestion(){
@@ -771,7 +772,7 @@ function nextQuestion(){
   }else{
     document.getElementById('questionNumber').innerText='انتهى الاختبار';
     document.getElementById('questionText').innerText=
-      'نتيجتك: '+score+' من '+questions.length;
+      'Your score: '+score+' out of '+questions.length;
     document.getElementById('options').innerHTML='';
     document.getElementById('quizResult').innerText=
       'أحسنت! استمر في التعلم والمراجعة.';
@@ -840,7 +841,7 @@ renderQuestion();
 
   <h2>Pure Physio Student Account</h2>
 
-  <p>أنشئ حسابك وابدأ رحلتك التعليمية معنا</p>
+  <p>أنشئ حسابك وابدأ رحلتك Learning معنا</p>
 
   <div id="accountForms">
 
@@ -879,7 +880,7 @@ renderQuestion();
     <div id="subscriptionRequestBox" style="margin-top:18px;padding:18px;background:#071a2e;border:1px solid #31546b;border-radius:12px;text-align:right">
       <h3 style="color:#20d6c2;margin-bottom:8px">الاشتراك المميز</h3>
       <p style="margin-bottom:12px;color:#c5d5e2">
-        اختر الباقة المناسبة، وحوّل المبلغ عبر Vodafone Cash، ثم أرسل رقم العملية وصورة الإيصال من صفحة الاشتراكات. ستتم مراجعة الطلب يدويًا قبل تفعيل الحساب.
+        اختر الباقة المناسبة، وحوّل المبلغ عبر Vodafone Cash، ثم أرسل رقم العملية وصورة الإيصال out of صفحة الاشتراكات. ستتم مراجعة الطلب يدويًا قبل تفعيل الحساب.
       </p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0">
         <div style="padding:14px;background:#102b43;border-radius:10px;text-align:center">
@@ -922,7 +923,7 @@ renderQuestion();
     const password = passwordInput.value;
 
     if (!email || !password) {
-      showMessage("من فضلك أدخل البريد الإلكتروني وكلمة المرور.");
+      showMessage("out of فضلك أدخل البريد الإلكتروني وكلمة المرور.");
       return null;
     }
 
@@ -987,12 +988,12 @@ renderQuestion();
 
     if (active && active.status === "expired") {
       subscriptionStatus.textContent =
-        "انتهى اشتراكك السابق. يمكنك تجديده من صفحة الاشتراكات.";
+        "انتهى اشتراكك السابق. يمكنك تجديده out of صفحة الاشتراكات.";
       return;
     }
 
     subscriptionStatus.textContent =
-      "لا يوجد اشتراك نشط أو طلب قيد المراجعة. يمكنك الاشتراك من الصفحة المخصصة.";
+      "لا يوجد اشتراك نشط أو طلب قيد المراجعة. يمكنك الاشتراك out of الصفحة المخصصة.";
   }
 
   // COPY VODAFONE CASH NUMBER
@@ -1185,7 +1186,7 @@ renderQuestion();
           receipt.href = receiptUrl;
           receipt.target = '_blank';
           receipt.rel = 'noopener noreferrer';
-          receipt.textContent = 'عرض إيصال الدفع (رابط آمن لمدة 5 دقائق)';
+          receipt.textContent = 'عرض إيصال الدفع (رابط آout of لمدة 5 دقائق)';
           receipt.style.cssText =
             'display:inline-block;color:#19d5c1;margin:10px 0;text-decoration:underline';
           card.appendChild(receipt);
@@ -1199,7 +1200,7 @@ renderQuestion();
             card.appendChild(image);
           }
         } else {
-          addText(card, 'p', 'تعذر إنشاء رابط آمن لعرض الإيصال.', 'color:#ffb4b4');
+          addText(card, 'p', 'تعذر إنشاء رابط آout of لعرض الإيصال.', 'color:#ffb4b4');
         }
 
         if (request.status === 'pending') {
@@ -1270,7 +1271,7 @@ renderQuestion();
       await loadRequests();
     } catch (error) {
       console.error('Subscription request review failed:', error);
-      status('حدث خطأ أثناء تنفيذ القرار. حدّث الطلبات وتأكد من الحالة قبل إعادة المحاولة.', true);
+      status('حدث خطأ أثناء تنفيذ القرار. حدّث الطلبات وتأكد out of الحالة قبل إعادة المحاولة.', true);
     } finally {
       approveButton.disabled = false;
       rejectButton.disabled = false;
@@ -1337,8 +1338,8 @@ renderQuestion();
   category=btn.dataset.hubFilter;filterHub();
  }));
  const terms=[
-  ['Flexion','الثني','تقليل الزاوية بين جزأين من الجسم عند مفصل.'],
-  ['Extension','المد','زيادة الزاوية بين جزأين من الجسم.'],
+  ['Flexion','الثني','تقليل الزاوية بين جزأين out of الجسم عند مفصل.'],
+  ['Extension','المد','زيادة الزاوية بين جزأين out of الجسم.'],
   ['Abduction','التبعيد','حركة الطرف بعيدًا عن الخط الناصف للجسم.'],
   ['Adduction','التقريب','حركة الطرف باتجاه الخط الناصف للجسم.'],
   ['Range of Motion (ROM)','مدى الحركة','مقدار الحركة المتاحة للمفصل في اتجاه معين.'],
@@ -1346,13 +1347,13 @@ renderQuestion();
   ['Proprioception','الإحساس العميق','إدراك وضع وحركة أجزاء الجسم دون الاعتماد الكامل على النظر.'],
   ['Gait','المشي','نمط الحركة المتتابعة أثناء الانتقال سيرًا.'],
   ['Posture','وضعية الجسم','ترتيب أجزاء الجسم وعلاقتها ببعضها في وضع معين.'],
-  ['Balance','الاتزان','القدرة على التحكم في مركز كتلة الجسم ضمن قاعدة الارتكاز.'],
+  ['Balance','الاتزان','القدرة على التحكم في مركز كتلة الجسم ضout of قاعدة الارتكاز.'],
   ['Endurance','التحمل','القدرة على الاستمرار في أداء نشاط لفترة زمنية.'],
   ['Isometric','انقباض ثابت','إنتاج قوة عضلية دون تغير ملحوظ في طول العضلة أو حركة المفصل.'],
   ['Concentric','انقباض تقصيري','انقباض تقصر فيه العضلة أثناء إنتاج القوة.'],
   ['Eccentric','انقباض تطويلي','إنتاج قوة أثناء استطالة العضلة.'],
   ['Homeostasis','الاتزان الداخلي','الحفاظ على بيئة داخلية مستقرة نسبيًا.'],
-  ['Sensation','الإحساس','استقبال ومعالجة المعلومات الحسية من الجسم والبيئة.'],
+  ['Sensation','الإحساس','استقبال ومعالجة المعلومات الحسية out of الجسم والبيئة.'],
   ['Tendon','وتر','نسيج ضام يربط العضلة بالعظم غالبًا.'],
   ['Ligament','رباط','نسيج ضام يربط عظمة بعظمة ويساعد على دعم المفصل.'],
   ['Edema','وذمة','زيادة تجمع السوائل في الأنسجة.'],
@@ -1364,35 +1365,35 @@ renderQuestion();
  function renderTerms(){
   const q=(gSearch.value||'').toLowerCase();
   const filtered=terms.filter(t=>t.join(' ').toLowerCase().includes(q));
-  glossary.innerHTML=filtered.map(t=>'<div class="glossary-item"><b>'+t[0]+' — '+t[1]+'</b>'+t[2]+'</div>').join('')||'<p style="color:var(--muted)">لا توجد نتائج.</p>';
+  glossary.innerHTML=filtered.map(t=>'<div class="glossary-item"><b>'+t[0]+' — '+t[1]+'</b>'+t[2]+'</div>').join('')||'<p style="color:var(--muted)">No results found.</p>';
  }
  gSearch.addEventListener('input',renderTerms);renderTerms();
  const flashcards=[
-  ['ما المقصود بـ Homeostasis؟','الحفاظ على استقرار البيئة الداخلية للجسم ضمن حدود مناسبة.'],
-  ['ما الفرق بين Tendon وLigament؟','الوتر يربط العضلة بالعظم غالبًا، والرباط يربط عظمة بعظمة.'],
-  ['ما المقصود بـ ROM؟','مدى الحركة المتاح للمفصل في اتجاه أو أكثر.'],
-  ['ما الفرق بين Flexion وExtension؟','الثني يقلل الزاوية بين أجزاء المفصل، والمد يزيدها.'],
-  ['ما المقصود بـ Proprioception؟','إدراك وضع وحركة أجزاء الجسم.'],
-  ['ما هما مرحلتا دورة المشي الرئيسيتان؟','مرحلة الارتكاز Stance ومرحلة التأرجح Swing.'],
-  ['ما معنى Evidence-Based Practice؟','دمج أفضل دليل بحثي متاح مع الخبرة المهنية وقيم واحتياجات الشخص.']
+  ['What is homeostasis?','الحفاظ على استقرار البيئة الداخلية للجسم ضout of حدود مناسبة.'],
+  ['What is the difference between a tendon and a ligament?','A tendon usually connects muscle to bone, while a ligament connects bone to bone.'],
+  ['What does ROM mean?','The range of movement available at a joint in one or more directions.'],
+  ['What is the difference between flexion and extension?','Flexion decreases the angle between joint segments, while extension increases it.'],
+  ['What is proprioception?','Awareness of body position and movement.'],
+  ['What are the two main phases of the gait cycle?','The stance phase and the swing phase.'],
+  ['What does evidence-based practice mean?','Integrating the best available research evidence with professional expertise and the person's values and needs.']
  ];
  let fi=0,flipped=false;
  const fText=document.getElementById('flashcardText');
- function showFlash(){fText.textContent=flipped?flashcards[fi][1]:flashcards[fi][0];document.getElementById('flashcardCount').textContent='بطاقة '+(fi+1)+' من '+flashcards.length;document.getElementById('flipFlashcard').textContent=flipped?'عرض السؤال':'إظهار الإجابة';}
+ function showFlash(){fText.textContent=flipped?flashcards[fi][1]:flashcards[fi][0];document.getElementById('flashcardCount').textContent='Card '+(fi+1)+' out of '+flashcards.length;document.getElementById('flipFlashcard').textContent=flipped?'عرض Question':'Show Answer';}
  document.getElementById('flipFlashcard').addEventListener('click',()=>{flipped=!flipped;showFlash()});
  document.getElementById('nextFlashcard').addEventListener('click',()=>{fi=(fi+1)%flashcards.length;flipped=false;showFlash()});showFlash();
  const qs=[
   {q:'أي نسيج يربط العضلة بالعظم غالبًا؟',o:['Ligament','Tendon','Cartilage','Nerve'],a:1,e:'الوتر Tendon يربط العضلة بالعظم غالبًا.'},
   {q:'أي مستوى تشريحي يقسم الجسم إلى يمين ويسار؟',o:['Frontal','Transverse','Sagittal','Oblique'],a:2,e:'المستوى السهمي Sagittal يقسم الجسم إلى أجزاء يمين ويسار.'},
   {q:'ما المصطلح الذي يعني زيادة زاوية المفصل؟',o:['Flexion','Extension','Adduction','Rotation'],a:1,e:'Extension تعني المد وزيادة الزاوية بين أجزاء المفصل.'},
-  {q:'أي مرحلة من دورة المشي يكون فيها القدم على الأرض؟',o:['Swing','Stance','Flight فقط','Rest'],a:1,e:'Stance phase هي مرحلة الارتكاز عندما تكون القدم على الأرض.'},
+  {q:'أي مرحلة out of دورة المشي يكون فيها القدم على الأرض؟',o:['Swing','Stance','Flight فقط','Rest'],a:1,e:'Stance phase هي مرحلة الارتكاز عندما تكون القدم على الأرض.'},
   {q:'ما معنى ROM؟',o:['Rate of Movement','Range of Motion','Rest of Muscle','Rotation of Motion'],a:1,e:'ROM اختصار Range of Motion أي مدى الحركة.'},
   {q:'ما المقصود بالممارسة المبنية على الدليل؟',o:['اتباع رأي واحد','استخدام بحث قديم فقط','دمج الدليل والخبرة واحتياجات الشخص','تجاهل تفضيلات المريض'],a:2,e:'تدمج الممارسة المبنية على الدليل البحث والخبرة المهنية وقيم الشخص.'}
  ];
  let qi=0,answered=false;
  function renderQuiz(){
   const item=qs[qi];answered=false;
-  document.getElementById('hubQuizQuestion').textContent='السؤال '+(qi+1)+' من '+qs.length+' — '+item.q;
+  document.getElementById('hubQuizQuestion').textContent='Question '+(qi+1)+' out of '+qs.length+' — '+item.q;
   document.getElementById('hubQuizFeedback').textContent='';
   const box=document.getElementById('hubQuizOptions');box.innerHTML='';
   item.o.forEach((option,index)=>{
@@ -1400,7 +1401,7 @@ renderQuestion();
    b.addEventListener('click',()=>{
     if(answered)return;answered=true;
     [...box.children].forEach((el,i)=>{el.disabled=true;if(i===item.a)el.style.borderColor='#36d69d';if(i===index&&i!==item.a)el.style.borderColor='#ff697b'});
-    document.getElementById('hubQuizFeedback').textContent=(index===item.a?'إجابة صحيحة. ':'ليست الإجابة الصحيحة. ')+item.e;
+    document.getElementById('hubQuizFeedback').textContent=(index===item.a?'Correct. ':'That is not correct. ')+item.e;
    });box.appendChild(b);
   });
  }
@@ -1415,22 +1416,22 @@ renderQuestion();
  const notesStatus=document.getElementById('studyNotesStatus');
  let tasks=[];
  try{tasks=JSON.parse(localStorage.getItem('purePhysioStudyTasks')||'[]');if(!Array.isArray(tasks))tasks=[];}catch(e){tasks=[];}
- function saveTasks(){try{localStorage.setItem('purePhysioStudyTasks',JSON.stringify(tasks));}catch(e){taskProgress.textContent='تعذر الحفظ على هذا المتصفح.';}}
+ function saveTasks(){try{localStorage.setItem('purePhysioStudyTasks',JSON.stringify(tasks));}catch(e){taskProgress.textContent='Unable to save in this browser.';}}
  function renderTasks(){
   taskList.innerHTML='';
   tasks.forEach((task,index)=>{
    const row=document.createElement('label');row.style.cssText='display:flex;gap:9px;align-items:center;background:#0a2035;padding:9px 11px;border-radius:9px;border:1px solid #31546b';
    const check=document.createElement('input');check.type='checkbox';check.checked=!!task.done;check.addEventListener('change',()=>{tasks[index].done=check.checked;saveTasks();renderTasks()});
    const title=document.createElement('span');title.textContent=task.title;title.style.cssText='flex:1;overflow-wrap:anywhere;color:'+(task.done?'#9bb0bf':'white')+';text-decoration:'+(task.done?'line-through':'none');
-   const del=document.createElement('button');del.type='button';del.textContent='حذف';del.className='secondary-hub';del.style.cssText='border:1px solid #527087;background:transparent;color:white;border-radius:7px;padding:5px 9px';del.addEventListener('click',()=>{tasks.splice(index,1);saveTasks();renderTasks()});
+   const del=document.createElement('button');del.type='button';del.textContent='Delete';del.className='secondary-hub';del.style.cssText='border:1px solid #527087;background:transparent;color:white;border-radius:7px;padding:5px 9px';del.addEventListener('click',()=>{tasks.splice(index,1);saveTasks();renderTasks()});
    row.append(check,title,del);taskList.appendChild(row);
   });
-  const done=tasks.filter(t=>t.done).length;taskProgress.textContent='أنجزت '+done+' من '+tasks.length+' مهام.';
+  const done=tasks.filter(t=>t.done).length;taskProgress.textContent='Completed '+done+' out of '+tasks.length+' tasks.';
  }
  taskForm.addEventListener('submit',event=>{event.preventDefault();const title=taskInput.value.trim();if(!title)return;tasks.push({title,done:false});saveTasks();taskInput.value='';renderTasks()});
  renderTasks();
  try{notes.value=localStorage.getItem('purePhysioStudyNotes')||'';}catch(e){}
- notes.addEventListener('input',()=>{try{localStorage.setItem('purePhysioStudyNotes',notes.value);notesStatus.textContent='تم حفظ ملاحظاتك على هذا الجهاز.';}catch(e){notesStatus.textContent='تعذر حفظ الملاحظات في هذا المتصفح.';}});
+ notes.addEventListener('input',()=>{try{localStorage.setItem('purePhysioStudyNotes',notes.value);notesStatus.textContent='Your notes have been saved on this device.';}catch(e){notesStatus.textContent='Unable to save notes in this browser.';}});
 
 })();
 </script>
@@ -1439,8 +1440,8 @@ renderQuestion();
 <script>
 (function(){
  const questions=[
- {s:'anatomy',q:'أي عظمة تُعد جزءًا من الحزام الكتفي؟',o:['Scapula','Femur','Tibia','Patella'],a:0,e:'Scapula عظمة لوح الكتف وتشارك مع الترقوة في تكوين الحزام الكتفي.'},
- {s:'anatomy',q:'أي نوع من المفاصل هو مفصل الكتف Glenohumeral؟',o:['Fibrous','Cartilaginous','Synovial ball-and-socket','Suture'],a:2,e:'مفصل الكتف زلالي كروي حُقّي ويسمح بحركات متعددة المحاور.'},
+ {s:'anatomy',q:'أي عظمة تُعد جزءًا out of الحزام الكتفي؟',o:['Scapula','Femur','Tibia','Patella'],a:0,e:'Scapula عظمة لوح الكتف وتشارك مع الترقوة في تكوين الحزام الكتفي.'},
+ {s:'anatomy',q:'أي نوع out of المفاصل هو مفصل الكتف Glenohumeral؟',o:['Fibrous','Cartilaginous','Synovial ball-and-socket','Suture'],a:2,e:'مفصل الكتف زلالي كروي حُقّي ويسمح بحركات متعددة المحاور.'},
  {s:'anatomy',q:'ما الوظيفة الأساسية للأربطة Ligaments؟',o:['ربط العضلة بالعظم','ربط العظام ببعضها ودعم المفصل','نقل الإشارات العصبية','إنتاج خلايا الدم'],a:1,e:'الأربطة تصل العظام ببعضها وتساهم في دعم واستقرار المفاصل.'},
  {s:'anatomy',q:'أي مستوى يقسم الجسم إلى أمامي وخلفي؟',o:['Sagittal','Frontal','Transverse','Longitudinal فقط'],a:1,e:'Frontal أو Coronal plane يقسم الجسم إلى جزء أمامي وآخر خلفي.'},
  {s:'physiology',q:'ما الوحدة الوظيفية الأساسية للعضلة الهيكلية؟',o:['Sarcomere','Neuron','Alveolus','Nephron'],a:0,e:'الساركومير هو الوحدة الانقباضية المتكررة داخل اللييفات العضلية.'},
@@ -1451,18 +1452,18 @@ renderQuestion();
  {s:'biomechanics',q:'ما الذي يحدد العزم Torque حول محور؟',o:['القوة وذراع العزم العمودي','الكتلة فقط','السرعة فقط','الطول الكلي للجسم'],a:0,e:'العزم يعتمد على مقدار القوة والمسافة العمودية بين خط عملها ومحور الدوران.'},
  {s:'biomechanics',q:'أي وصف يعبّر عن الحركة الزاوية؟',o:['انتقال الجسم كله في خط مستقيم','دوران جزء حول محور','ثبات الجسم دون حركة','تغير درجة الحرارة'],a:1,e:'الحركة الزاوية دوران حول محور.'},
  {s:'biomechanics',q:'ماذا تعني قاعدة الارتكاز Base of Support؟',o:['المساحة التي يدعمها الجسم بملامسته لسطح الارتكاز','مركز المفصل','طول الطرف','قوة العضلة فقط'],a:0,e:'قاعدة الارتكاز هي مساحة الدعم التي تحددها نقاط التلامس مع السطح.'},
- {s:'assessment',q:'ما الغرض من أخذ التاريخ المرضي Subjective History؟',o:['استبدال كل الفحص','فهم الشكوى والسياق والأهداف والمخاطر','إعطاء تشخيص نهائي دون فحص','تحديد التمارين مباشرة'],a:1,e:'التاريخ المرضي يجمع معلومات الشخص وأعراضه ووظيفته وأهدافه ومؤشرات السلامة.'},
+ {s:'assessment',q:'ما الغرض out of أخذ التاريخ المرضي Subjective History؟',o:['استبدال كل الفحص','فهم الشكوى والسياق والأهداف والمخاطر','إعطاء تشخيص نهائي دون فحص','تحديد التمارين مباشرة'],a:1,e:'التاريخ المرضي يجمع معلومات الشخص وأعراضه ووظيفته وأهدافه ومؤشرات السلامة.'},
  {s:'assessment',q:'ماذا يقيس مقياس Goniometer غالبًا؟',o:['زاوية ومدى حركة المفصل','ضغط الدم','التوصيل العصبي','كتلة العظام'],a:0,e:'يستخدم الجونيوميتر لقياس زاوية المفصل ومدى الحركة.'},
  {s:'assessment',q:'لماذا يجب توحيد وضعية الاختبار وتعليماته؟',o:['لتقليل موثوقية القياس','لتحسين قابلية تكرار ومقارنة النتائج','لإلغاء الحاجة للتوثيق','لضمان تشخيص واحد'],a:1,e:'توحيد الإجراء يقلل مصادر الاختلاف ويحسن موثوقية القياس.'},
  {s:'assessment',q:'ما المقصود بـ functional outcome measure؟',o:['مقياس يصف الأداء والقدرة الوظيفية','اسم دواء','نوع نسيج','قياس الطول فقط'],a:0,e:'مقاييس النتائج الوظيفية تتابع النشاط والقدرة والتغير الذي يهم الشخص.'},
  {s:'clinical',q:'أي مرحلتين أساسيتين تتكون منهما دورة المشي؟',o:['Flexion وExtension','Stance وSwing','Inhale وExhale','Push وPull'],a:1,e:'دورة المشي تنقسم بصورة أساسية إلى مرحلة الارتكاز ومرحلة التأرجح.'},
  {s:'clinical',q:'ما المقصود بـ motor learning؟',o:['تغيرات مستمرة نسبيًا في القدرة على أداء مهارة نتيجة التدريب والخبرة','زيادة الطول','تغير لون الجلد','توقف الحركة'],a:0,e:'التعلم الحركي تغير في القدرة على أداء مهارة يرتبط بالممارسة والخبرة.'},
  {s:'clinical',q:'ما أحد مبادئ الرعاية المتمحورة حول الشخص؟',o:['تجاهل أهداف الشخص','إشراك الشخص في القرارات واحترام تفضيلاته','استخدام خطة واحدة للجميع','عدم شرح الخيارات'],a:1,e:'الرعاية المتمحورة حول الشخص تشركه في القرارات وتحترم قيمه واحتياجاته.'},
- {s:'clinical',q:'ماذا يعني red flag في التقييم السريري؟',o:['نتيجة طبيعية دائمًا','مؤشر قد يستدعي تقييمًا أو إحالة طبية إضافية','درجة في الامتحان','نوع من التمارين'],a:1,e:'علامات التحذير مؤشرات تستلزم الانتباه والتصرف وفق بروتوكولات الإحالة المعتمدة.'},
- {s:'research',q:'ما الذي ترمز إليه P في سؤال PICO؟',o:['Population/Patient','Pressure','Performance فقط','Protocol'],a:0,e:'P تعني Population أو Patient أو Problem حسب صياغة السؤال.'},
- {s:'research',q:'ماذا يعبّر Confidence Interval عن؟',o:['نطاق عدم اليقين حول تقدير إحصائي','عدد المشاركين فقط','قيمة الدواء','مدة العلاج'],a:0,e:'فاصل الثقة يوضح نطاقًا من القيم المتوافقة مع البيانات وفق مستوى ثقة محدد.'},
+ {s:'clinical',q:'ماذا يعني red flag في التقييم السريري؟',o:['نتيجة طبيعية دائمًا','مؤشر قد يستدعي تقييمًا أو إحالة طبية إضافية','درجة في الامتحان','نوع out of التمارين'],a:1,e:'علامات التحذير مؤشرات تستلزم الانتباه والتصرف وفق بروتوكولات الإحالة المعتمدة.'},
+ {s:'research',q:'ما الذي ترمز إليه P في سؤال PICO؟',o:['Population/Patient','Pressure','Performance فقط','Protocol'],a:0,e:'P تعني Population أو Patient أو Problem حسب صياغة Question.'},
+ {s:'research',q:'ماذا يعبّر Confidence Interval عن؟',o:['نطاق عدم اليقين حول تقدير إحصائي','عدد المشاركين فقط','قيمة الدواء','مدة العلاج'],a:0,e:'فاصل الثقة يوضح نطاقًا out of القيم المتوافقة مع البيانات وفق مستوى ثقة محدد.'},
  {s:'research',q:'هل الدلالة الإحصائية تعني بالضرورة أهمية سريرية؟',o:['نعم دائمًا','لا، يجب تفسير حجم الأثر والسياق','لا توجد علاقة بينهما مطلقًا','تعني أن الدراسة بلا تحيز'],a:1,e:'الأهمية السريرية تعتمد على حجم الأثر والسياق واحتياجات الأشخاص، وليس قيمة p وحدها.'},
- {s:'research',q:'ما الهدف من informed consent؟',o:['إخفاء المعلومات','توضيح المعلومات والخيارات واحترام قرار الشخص','إلغاء حق الرفض','استبدال التوثيق'],a:1,e:'الموافقة المستنيرة تقوم على فهم المعلومات والخيارات والموافقة الطوعية.'}
+ {s:'research',q:'ما الهدف out of informed consent؟',o:['إخفاء المعلومات','توضيح المعلومات والخيارات واحترام قرار الشخص','إلغاء حق الرفض','استبدال التوثيق'],a:1,e:'الموافقة المستنيرة تقوم على فهم المعلومات والخيارات والموافقة الطوعية.'}
  ];
  const subject=document.getElementById('bankSubject'),start=document.getElementById('bankStart'),next=document.getElementById('bankNext'),restart=document.getElementById('bankRestart');
  if(!subject||!start)return;
@@ -1470,9 +1471,9 @@ renderQuestion();
  const question=document.getElementById('bankQuestion'),options=document.getElementById('bankOptions'),feedback=document.getElementById('bankFeedback'),counter=document.getElementById('bankCounter'),bar=document.getElementById('bankProgressBar'),scoreBox=document.getElementById('bankScore');
  function begin(){pool=questions.filter(x=>subject.value==='all'||x.s===subject.value);index=0;score=0;scoreBox.textContent='';next.disabled=true;show();}
  function show(){
-  if(index>=pool.length){question.textContent='انتهى الاختبار!';options.innerHTML='';feedback.textContent='';counter.textContent='اكتمل الاختبار';bar.style.width='100%';scoreBox.textContent='نتيجتك: '+score+' من '+pool.length+' ('+Math.round(score/pool.length*100)+'%)';next.disabled=true;return;}
-  locked=false;const item=pool[index];question.textContent=item.q;counter.textContent='السؤال '+(index+1)+' من '+pool.length;bar.style.width=(index/pool.length*100)+'%';feedback.textContent='';options.innerHTML='';next.disabled=true;
-  item.o.forEach((choice,i)=>{const b=document.createElement('button');b.type='button';b.className='quiz-option';b.textContent=choice;b.addEventListener('click',()=>{if(locked)return;locked=true;if(i===item.a)score++;[...options.children].forEach((el,j)=>{el.disabled=true;if(j===item.a)el.style.borderColor='#36d69d';if(j===i&&j!==item.a)el.style.borderColor='#ff697b'});feedback.textContent=(i===item.a?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+item.e;next.disabled=false;scoreBox.textContent='النتيجة الحالية: '+score+' من '+(index+1);});options.appendChild(b);});
+  if(index>=pool.length){question.textContent='Quiz Completed!';options.innerHTML='';feedback.textContent='';counter.textContent='Quiz completed';bar.style.width='100%';scoreBox.textContent='Your score: '+score+' out of '+pool.length+' ('+Math.round(score/pool.length*100)+'%)';next.disabled=true;return;}
+  locked=false;const item=pool[index];question.textContent=item.q;counter.textContent='Question '+(index+1)+' out of '+pool.length;bar.style.width=(index/pool.length*100)+'%';feedback.textContent='';options.innerHTML='';next.disabled=true;
+  item.o.forEach((choice,i)=>{const b=document.createElement('button');b.type='button';b.className='quiz-option';b.textContent=choice;b.addEventListener('click',()=>{if(locked)return;locked=true;if(i===item.a)score++;[...options.children].forEach((el,j)=>{el.disabled=true;if(j===item.a)el.style.borderColor='#36d69d';if(j===i&&j!==item.a)el.style.borderColor='#ff697b'});feedback.textContent=(i===item.a?'Correct. ':'Incorrect. ')+item.e;next.disabled=false;scoreBox.textContent='Current score: '+score+' out of '+(index+1);});options.appendChild(b);});
  }
  start.addEventListener('click',begin);restart.addEventListener('click',begin);next.addEventListener('click',()=>{if(!locked)return;index++;show();});begin();
 })();
