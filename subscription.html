@@ -134,17 +134,13 @@ document.getElementById("paymentForm").addEventListener("submit", async function
 
     const amount = plan === "monthly" ? 100 : 450;
 
-    const { error: insertError } = await supabaseClient
-      .from("subscription_requests")
-      .insert({
-        id: requestId,
-        user_id: user.id,
-        plan: plan,
-        amount: amount,
-        payment_method: "vodafone_cash",
-        transaction_reference: reference,
-        receipt_url: filePath,
-        status: "pending"
+    const { data: submittedRequestId, error: insertError } = await supabaseClient
+      .rpc("submit_subscription_request", {
+        p_plan: plan,
+        p_amount: amount,
+        p_payment_method: "vodafone_cash",
+        p_transaction_reference: reference,
+        p_receipt_url: filePath
       });
 
     if (insertError) throw insertError;
