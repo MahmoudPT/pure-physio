@@ -1084,28 +1084,33 @@ renderQuestion();
 
     approveButton.disabled = true;
     rejectButton.disabled = true;
-
     status('جاري تنفيذ القرار...');
 
-    const { error } = await db.rpc('admin_review_subscription_request', {
-      p_request_id: requestId,
-      p_decision: decision
-    });
+    try {
+      const { error } = await db.rpc('admin_review_subscription_request', {
+        p_request_id: requestId,
+        p_decision: decision
+      });
 
-    if (error) {
+      if (error) {
+        status('لم يتم تنفيذ القرار: ' + error.message, true);
+        return;
+      }
+
+      status(
+        decision === 'approved'
+          ? 'تمت الموافقة وتفعيل الاشتراك.'
+          : 'تم رفض الطلب.'
+      );
+
+      await loadRequests();
+    } catch (error) {
+      console.error('Subscription request review failed:', error);
+      status('حدث خطأ أثناء تنفيذ القرار. حدّث الطلبات وتأكد من الحالة قبل إعادة المحاولة.', true);
+    } finally {
       approveButton.disabled = false;
       rejectButton.disabled = false;
-      status('لم يتم تنفيذ القرار: ' + error.message, true);
-      return;
     }
-
-    status(
-      decision === 'approved'
-        ? 'تمت الموافقة وتفعيل الاشتراك.'
-        : 'تم رفض الطلب.'
-    );
-
-    await loadRequests();
   }
 
   async function checkAdmin() {
