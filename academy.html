@@ -323,7 +323,6 @@ footer p{color:var(--muted);font-size:13px}
     <div class="actions">
       <a href="#courses" class="btn primary">اكتشف المحاضرات</a>
       <a href="#quiz" class="btn secondary">جرّب اختبارًا مجانيًا</a>
-      <a href="#questionBank" class="btn primary">Open Question Bank</a>
     </div>
   </div>
 </div>
@@ -599,9 +598,21 @@ footer p{color:var(--muted);font-size:13px}
     <article class="case-card"><h4>Case Study 4 — Neurological Rehabilitation</h4><p>A fictional person following a neurological event has challenges with motor coordination and some daily activities.</p><details><summary>Discussion Questions</summary><ul><li>What is the difference between impairment, activity limitation, and participation restriction?</li><li>How can measurable functional goals be set?</li><li>Why is working within a multidisciplinary team important?</li><li>How can change be monitored using appropriate outcome measures?</li></ul></details></article>
    </div>
   </div>
+
+
+  <p class="hub-disclaimer">This is general educational content for students and may need review and updates against approved lectures and references. Do not use it to diagnose yourself or others or make treatment decisions without assessment and supervision by a qualified professional.</p>
+ </div>
+</section>
+
+<section id="questionBank" style="background:#091f34">
+ <div class="container">
+  <div class="section-title">
+   <h2>Practice <span>Question Bank</span></h2>
+   <p>Choose a subject and answer the questions. A new randomized round starts when you finish.</p>
+  </div>
   <div class="hub-panel" style="margin-top:18px" id="questionBank">
-   <h3>Expanded Question Bank</h3>
-   <p style="color:var(--muted);font-size:13px">Practice questions across different subjects and review the explanation after each answer.</p>
+   <h3>Practice Quiz</h3>
+   <p style="color:var(--muted);font-size:13px">24 practice questions across different subjects. Review the explanation after every answer and restart for a new randomized round.</p>
    <div class="bank-controls"><select id="bankSubject" aria-label="Choose a subject"><option value="all">All Subjects</option><option value="anatomy">Anatomy</option><option value="physiology">Physiology</option><option value="biomechanics">Biomechanics</option><option value="assessment">Assessment</option><option value="clinical">Clinical Sciences</option><option value="research">Research</option></select><button type="button" class="btn primary" id="bankStart">Start Quiz</button></div>
    <div class="bank-progress"><span id="bankProgressBar"></span></div>
    <p id="bankCounter" style="color:var(--muted);font-size:12px">Choose a subject and select Start Quiz.</p>
@@ -609,10 +620,9 @@ footer p{color:var(--muted);font-size:13px}
    <div class="hub-actions" style="margin-top:12px"><button type="button" id="bankNext" disabled>Next</button><button type="button" class="secondary-hub" id="bankRestart">Restart Quiz</button></div>
    <p id="bankScore" style="color:var(--teal);font-size:13px;margin-top:10px"></p>
   </div>
-
-  <p class="hub-disclaimer">This is general educational content for students and may need review and updates against approved lectures and references. Do not use it to diagnose yourself or others or make treatment decisions without assessment and supervision by a qualified professional.</p>
  </div>
 </section>
+
 
 <!-- ADMIN SUBSCRIPTION DASHBOARD -->
 <section id="adminPanel" style="display:none;background:#071a2e;padding:55px 0">
