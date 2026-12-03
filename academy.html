@@ -745,48 +745,22 @@ renderQuestion();
     </div>
 
     <div id="subscriptionRequestBox" style="margin-top:18px;padding:18px;background:#071a2e;border:1px solid #31546b;border-radius:12px;text-align:right">
-
-      <h3 style="color:#20d6c2;margin-bottom:8px">طلب الاشتراك المميز</h3>
-
+      <h3 style="color:#20d6c2;margin-bottom:8px">الاشتراك المميز</h3>
       <p style="margin-bottom:12px;color:#c5d5e2">
-        حوّل قيمة الاشتراك أولاً إلى رقم فودافون كاش التالي، ثم اكتب بيانات التحويل وأرسل الطلب. سيتم تفعيل الاشتراك بعد مراجعة الإدارة.
+        اختر الباقة المناسبة، وحوّل المبلغ عبر Vodafone Cash، ثم أرسل رقم العملية وصورة الإيصال من صفحة الاشتراكات. ستتم مراجعة الطلب يدويًا قبل تفعيل الحساب.
       </p>
-
-      <!-- VODAFONE CASH -->
-      <div style="padding:14px;margin:12px 0;background:#102b43;border:1px solid #20d6c2;border-radius:10px;text-align:center">
-
-        <div style="color:#c5d5e2;margin-bottom:6px">
-          رقم فودافون كاش للتحويل
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0">
+        <div style="padding:14px;background:#102b43;border-radius:10px;text-align:center">
+          <strong>الباقة الشهرية</strong>
+          <div style="font-size:25px;color:#20d6c2;font-weight:bold">100 جنيه</div>
         </div>
-
-        <strong id="vodafoneCashNumber" dir="ltr" style="display:block;font-size:25px;letter-spacing:1px;color:#20d6c2">
-          01024743597
-        </strong>
-
-        <button type="button" id="copyVodafoneCash" style="margin-top:10px;padding:9px 18px;border:0;border-radius:8px;background:#20d6c2;color:#071a2e;font-weight:bold;cursor:pointer">
-          نسخ الرقم
-        </button>
-
-        <p id="copyVodafoneMessage" aria-live="polite" style="margin:7px 0 0;font-size:13px"></p>
+        <div style="padding:14px;background:#102b43;border-radius:10px;text-align:center">
+          <strong>الباقة السنوية</strong>
+          <div style="font-size:25px;color:#20d6c2;font-weight:bold">450 جنيه</div>
+        </div>
       </div>
-
-      <label for="subscriptionAmount">المبلغ المدفوع (جنيه)</label>
-      <input type="number" id="subscriptionAmount" min="1" step="0.01" placeholder="اكتب المبلغ الذي حولته" required>
-
-      <label for="subscriptionPaymentMethod">طريقة الدفع</label>
-      <input type="text" id="subscriptionPaymentMethod" placeholder="مثال: InstaPay / Vodafone Cash" required>
-
-      <label for="subscriptionReference">رقم العملية / مرجع التحويل</label>
-      <input type="text" id="subscriptionReference" placeholder="رقم العملية" required>
-
-      <label for="subscriptionReceiptUrl">رابط صورة الإيصال (اختياري)</label>
-      <input type="url" id="subscriptionReceiptUrl" placeholder="https://...">
-
-      <button type="button" id="sendSubscriptionRequest" style="width:100%;margin:8px 0 0">
-        إرسال طلب الاشتراك
-      </button>
-
-      <p id="subscriptionMessage" aria-live="polite" style="margin-top:10px"></p>
+      <p style="text-align:center;margin:10px 0;color:#c5d5e2">Vodafone Cash: <strong dir="ltr" style="color:#20d6c2">01024743597</strong></p>
+      <a href="subscription.html" style="display:block;text-align:center;padding:13px;background:#20d6c2;color:#071a2e;border-radius:8px;font-weight:bold;text-decoration:none">الانتقال إلى صفحة الاشتراك وإرسال الإيصال</a>
     </div>
 
     <button type="button" id="logoutStudent">تسجيل الخروج</button>
