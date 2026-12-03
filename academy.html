@@ -1469,15 +1469,44 @@ renderQuestion();
  ];
  const subject=document.getElementById('bankSubject'),start=document.getElementById('bankStart'),next=document.getElementById('bankNext'),restart=document.getElementById('bankRestart');
  if(!subject||!start)return;
- let pool=[],index=0,score=0,locked=false;
+ let pool=[],index=0,score=0,locked=false,round=0,finished=false;
  const question=document.getElementById('bankQuestion'),options=document.getElementById('bankOptions'),feedback=document.getElementById('bankFeedback'),counter=document.getElementById('bankCounter'),bar=document.getElementById('bankProgressBar'),scoreBox=document.getElementById('bankScore');
- function begin(){pool=questions.filter(x=>subject.value==='all'||x.s===subject.value);index=0;score=0;scoreBox.textContent='';next.disabled=true;show();}
- function show(){
-  if(index>=pool.length){question.textContent='Quiz Completed!';options.innerHTML='';feedback.textContent='';counter.textContent='Quiz completed';bar.style.width='100%';scoreBox.textContent='Your score: '+score+' out of '+pool.length+' ('+Math.round(score/pool.length*100)+'%)';next.disabled=true;return;}
-  locked=false;const item=pool[index];question.textContent=item.q;counter.textContent='Question '+(index+1)+' out of '+pool.length;bar.style.width=(index/pool.length*100)+'%';feedback.textContent='';options.innerHTML='';next.disabled=true;
-  item.o.forEach((choice,i)=>{const b=document.createElement('button');b.type='button';b.className='quiz-option';b.textContent=choice;b.addEventListener('click',()=>{if(locked)return;locked=true;if(i===item.a)score++;[...options.children].forEach((el,j)=>{el.disabled=true;if(j===item.a)el.style.borderColor='#36d69d';if(j===i&&j!==item.a)el.style.borderColor='#ff697b'});feedback.textContent=(i===item.a?'Correct. ':'Incorrect. ')+item.e;next.disabled=false;scoreBox.textContent='Current score: '+score+' out of '+(index+1);});options.appendChild(b);});
+ function shuffle(list){const copy=list.slice();for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy;}
+ function begin(){
+  const selected=questions.filter(x=>subject.value==='all'||x.s===subject.value);
+  pool=shuffle(selected);index=0;score=0;round++;finished=false;
+  scoreBox.textContent='';next.textContent='Next';next.disabled=true;
+  counter.textContent='Round '+round+' • '+pool.length+' questions • randomized order';
+  show();
  }
- start.addEventListener('click',begin);restart.addEventListener('click',begin);next.addEventListener('click',()=>{if(!locked)return;index++;show();});begin();
+ function show(){
+  if(index>=pool.length){
+   finished=true;question.textContent='Round '+round+' Completed!';options.innerHTML='';
+   feedback.textContent='You can start another randomized round whenever you are ready.';
+   counter.textContent='Round completed';bar.style.width='100%';
+   scoreBox.textContent='Your score: '+score+' out of '+pool.length+' ('+Math.round(score/pool.length*100)+'%)';
+   next.textContent='Start New Random Round';next.disabled=false;return;
+  }
+  locked=false;const item=pool[index];
+  // Randomize answer positions while keeping the correct answer linked to its text.
+  const choices=shuffle(item.o.map((text,i)=>({text,correct:i===item.a})));
+  question.textContent=item.q;
+  counter.textContent='Round '+round+' • Question '+(index+1)+' of '+pool.length;
+  bar.style.width=(index/pool.length*100)+'%';feedback.textContent='';options.innerHTML='';
+  next.textContent='Next';next.disabled=true;
+  choices.forEach((choice,i)=>{
+   const b=document.createElement('button');b.type='button';b.className='quiz-option';b.textContent=choice.text;
+   b.addEventListener('click',()=>{
+    if(locked)return;locked=true;if(choice.correct)score++;
+    [...options.children].forEach((el,j)=>{el.disabled=true;if(choices[j].correct)el.style.borderColor='#36d69d';if(j===i&&!choice.correct)el.style.borderColor='#ff697b';});
+    feedback.textContent=(choice.correct?'Correct. ':'Incorrect. ')+item.e;
+    next.disabled=false;scoreBox.textContent='Current score: '+score+' out of '+(index+1);
+   });options.appendChild(b);
+  });
+ }
+ start.addEventListener('click',begin);restart.addEventListener('click',begin);
+ next.addEventListener('click',()=>{if(finished){begin();return;}if(!locked)return;index++;show();});
+ begin();
 })();
 </script>
 
