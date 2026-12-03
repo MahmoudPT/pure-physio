@@ -803,8 +803,6 @@ renderQuestion();
   }
 
   const subscriptionStatus = document.getElementById("mySubscriptionStatus");
-  const subscriptionMessage = document.getElementById("subscriptionMessage");
-  const sendSubscriptionButton = document.getElementById("sendSubscriptionRequest");
 
   async function refreshMySubscription() {
     if (!window.supabaseClient || !subscriptionStatus) return;
@@ -831,52 +829,6 @@ renderQuestion();
       ? 'اشتراكك نشط حتى: ' + endDate
       : 'حالة الاشتراك: ' + (item.status || 'غير نشط');
   }
-
-  async function sendSubscriptionRequest() {
-    const amount = Number(document.getElementById('subscriptionAmount').value);
-    const paymentMethod = document.getElementById('subscriptionPaymentMethod').value.trim();
-    const reference = document.getElementById('subscriptionReference').value.trim();
-    const receiptUrl = document.getElementById('subscriptionReceiptUrl').value.trim();
-
-    if (!Number.isFinite(amount) || amount <= 0 || !paymentMethod || !reference) {
-      subscriptionMessage.textContent = 'أدخل المبلغ وطريقة الدفع ورقم العملية بشكل صحيح.';
-      subscriptionMessage.style.color = '#ffb4b4';
-      return;
-    }
-
-    if (receiptUrl && !/^https?:\/\//i.test(receiptUrl)) {
-      subscriptionMessage.textContent = 'رابط الإيصال يجب أن يبدأ بـ https:// أو http://';
-      subscriptionMessage.style.color = '#ffb4b4';
-      return;
-    }
-
-    sendSubscriptionButton.disabled = true;
-    subscriptionMessage.textContent = 'جاري إرسال الطلب...';
-    subscriptionMessage.style.color = '#20d6c2';
-
-    const { error } = await window.supabaseClient.rpc('submit_subscription_request', {
-      p_plan: 'premium_monthly',
-      p_amount: amount,
-      p_payment_method: paymentMethod,
-      p_transaction_reference: reference,
-      p_receipt_url: receiptUrl || null
-    });
-
-    sendSubscriptionButton.disabled = false;
-
-    if (error) {
-      subscriptionMessage.textContent = 'تعذر إرسال الطلب: ' + error.message;
-      subscriptionMessage.style.color = '#ffb4b4';
-      return;
-    }
-
-    subscriptionMessage.textContent = 'تم إرسال طلبك بنجاح. ستتم مراجعته من الإدارة.';
-    subscriptionMessage.style.color = '#20d6c2';
-
-    await refreshMySubscription();
-  }
-
-  sendSubscriptionButton.addEventListener('click', sendSubscriptionRequest);
 
   // COPY VODAFONE CASH NUMBER
   const copyVodafoneButton = document.getElementById('copyVodafoneCash');
