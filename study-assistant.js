@@ -66,6 +66,17 @@
     return el;
   }
 
+  async function readableFunctionError(error) {
+    try {
+      const response = error?.context;
+      if (response && typeof response.json === "function") {
+        const payload = await response.json();
+        if (payload?.error) return payload.error;
+      }
+    } catch (_) {}
+    return error?.message || "حدث خطأ غير متوقع.";
+  }
+
   function section(parent, heading, content) {
     const wrap = node("div", undefined, "study-item");
     wrap.appendChild(node("h4", heading));
@@ -171,7 +182,7 @@
         input.value = "";
         await loadLectures();
       } catch (e) {
-        alert(e.message || "تعذر إرسال السؤال.");
+        alert(await readableFunctionError(e));
       } finally {
         send.disabled = false;
         send.textContent = "إرسال";
@@ -230,7 +241,7 @@
           if (data?.error) throw new Error(data.error);
           await loadLectures();
         } catch (e) {
-          alert(e.message || "تعذر تجهيز المحاضرة.");
+          alert(await readableFunctionError(e));
           generate.disabled = false;
           generate.textContent = "إعادة المحاولة";
         }
