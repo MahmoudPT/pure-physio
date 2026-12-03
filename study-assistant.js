@@ -75,12 +75,14 @@
   }
 
   async function refreshSubscriptionHint() {
+    const { data: authData } = await db.auth.getUser();
+    const isOwnerTestAccount = authData?.user?.id === "c00874db-9134-4f7c-9a18-965bc67bcd1f";
     const { data, error } = await db.rpc("get_my_subscription");
     const item = Array.isArray(data) ? data[0] : data;
-    const active = !error && item?.status === "active" &&
-      (!item.ends_at || new Date(item.ends_at).getTime() > Date.now());
+    const active = isOwnerTestAccount || (!error && item?.status === "active" &&
+      (!item.ends_at || new Date(item.ends_at).getTime() > Date.now()));
     hint.textContent = active
-      ? "اشتراكك نشط — أدوات الذكاء الاصطناعي متاحة."
+      ? "أدوات الذكاء الاصطناعي متاحة لحساب التجربة."
       : "رفع المحاضرات متاح، لكن إنشاء الشرح والأسئلة ومحادثة المحاضرة يحتاج اشتراكًا نشطًا. راجع صفحة الاشتراكات.";
     hint.className = active ? "study-ok" : "study-muted";
   }
