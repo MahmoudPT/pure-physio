@@ -3,13 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>اشتراكات Pure Physio</title>
+<title>الاشتراكات | Pure Physio</title>
+<meta name="description" content="باقات اشتراك Pure Physio والدفع اليدوي عبر Vodafone Cash.">
+<meta name="theme-color" content="#12344a">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f2f7fa;color:#12344a}
-header{background:#12344a;color:white;padding:25px;text-align:center}
-.container{max-width:650px;margin:30px auto;padding:15px}
+header{background:#12344a;color:white;padding:20px 16px;text-align:center}
+header nav{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:10px}
+header nav a{color:#d8f3f0;text-decoration:underline}
+.container{max-width:720px;margin:30px auto;padding:15px}
 .card{background:white;padding:22px;margin:15px 0;border-radius:15px;box-shadow:0 4px 15px #0001}
 h1,h2{text-align:center}
 .price{font-size:30px;font-weight:bold;color:#078c91;text-align:center}
@@ -23,7 +28,11 @@ input,select{width:100%;padding:13px;margin:9px 0;border:1px solid #ccd8df;borde
 
 <header>
 <h1>Pure Physio</h1>
-<p>اشترك وافتح المحتوى التعليمي المميز</p>
+<p>باقات الاشتراك والتفعيل اليدوي</p>
+<nav aria-label="التنقل الرئيسي">
+<a href="index.html">الرئيسية</a>
+<a href="academy.html">الأكاديمية وحساب الطالب</a>
+</nav>
 </header>
 
 <div class="container">
@@ -43,6 +52,7 @@ input,select{width:100%;padding:13px;margin:9px 0;border:1px solid #ccd8df;borde
 
 <div class="card">
 <h2>إتمام الاشتراك</h2>
+<p style="text-align:center;color:#647783;line-height:1.8">سجّل الدخول أو أنشئ حسابًا من صفحة الأكاديمية أولًا، ثم ارجع إلى هنا لإرسال طلب الاشتراك.</p>
 
 <div class="note">
 <strong>طريقة الدفع: Vodafone Cash</strong><br>
@@ -69,13 +79,10 @@ input,select{width:100%;padding:13px;margin:9px 0;border:1px solid #ccd8df;borde
 </div>
 
 <script>
-const SUPABASE_URL = "https://iymuuxevubftfeuiehse.supabase.co";
-const SUPABASE_KEY = "sb_publishable_1lrSyB8FJQYzqDZXbpa-FA_BxagcgyA";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const supabaseClient = window.supabaseClient;
+if (!supabaseClient) {
+  document.getElementById("message").textContent = "تعذر تحميل خدمة الحسابات. حدّث الصفحة أو حاول لاحقًا.";
+}
 
 function choosePlan(plan) {
   document.getElementById("plan").value = plan;
@@ -101,8 +108,14 @@ document.getElementById("paymentForm").addEventListener("submit", async function
     return;
   }
 
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    message.textContent = "ارفع صورة بصيغة JPG أو PNG أو WEBP فقط.";
+    return;
+  }
+
   button.disabled = true;
   message.textContent = "جاري إرسال الطلب...";
+  let uploadedFilePath = null;
 
   try {
     const { data: sessionData, error: sessionError } =
@@ -131,10 +144,11 @@ document.getElementById("paymentForm").addEventListener("submit", async function
       });
 
     if (uploadError) throw uploadError;
+    uploadedFilePath = filePath;
 
     const amount = plan === "monthly" ? 100 : 450;
 
-    const { data: submittedRequestId, error: insertError } = await supabaseClient
+    const { error: insertError } = await supabaseClient
       .rpc("submit_subscription_request", {
         p_plan: plan,
         p_amount: amount,
@@ -144,6 +158,7 @@ document.getElementById("paymentForm").addEventListener("submit", async function
       });
 
     if (insertError) throw insertError;
+    uploadedFilePath = null;
 
     message.textContent =
       "تم إرسال طلبك بنجاح. سيتم مراجعة التحويل وتفعيل الاشتراك بعد التأكد من الدفع.";
@@ -152,6 +167,12 @@ document.getElementById("paymentForm").addEventListener("submit", async function
 
   } catch (error) {
     console.error(error);
+    if (uploadedFilePath) {
+      const { error: cleanupError } = await supabaseClient.storage
+        .from("payment-receipts")
+        .remove([uploadedFilePath]);
+      if (cleanupError) console.error("Receipt cleanup failed:", cleanupError);
+    }
     message.textContent = "حصل خطأ أثناء الإرسال: " + error.message;
   } finally {
     button.disabled = false;
