@@ -962,7 +962,7 @@ renderQuestion();
   }
 
   async function createReceiptLink(value) {
-    if (!value || /^https?:\\/\\//i.test(value)) return null;
+    if (!value || /^https?:\/\//i.test(value)) return null;
     const { data, error } = await db.storage
       .from('payment-receipts')
       .createSignedUrl(value, 300);
@@ -1017,7 +1017,7 @@ renderQuestion();
           'display:inline-block;color:#19d5c1;margin:10px 0;text-decoration:underline';
         card.appendChild(receipt);
 
-        if (/\\.(png|jpe?g|webp)(\\?|$)/i.test(request.receipt_url || '')) {
+        if (/\.(png|jpe?g|webp)(\?|$)/i.test(request.receipt_url || '')) {
           const image = document.createElement('img');
           image.src = receiptUrl;
           image.alt = 'إيصال الدفع';
