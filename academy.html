@@ -808,27 +808,60 @@ renderQuestion();
   async function refreshMySubscription() {
     if (!window.supabaseClient || !subscriptionStatus) return;
 
-    const { data, error } = await window.supabaseClient.rpc("get_my_subscription");
+    subscriptionStatus.textContent = "جاري تحديث حالة حسابك...";
+    const [subscriptionResult, requestResult] = await Promise.all([
+      window.supabaseClient.rpc("get_my_subscription"),
+      window.supabaseClient.rpc("get_my_subscription_request")
+    ]);
 
-    if (error) {
-      subscriptionStatus.textContent = "تعذر تحميل حالة الاشتراك: " + error.message;
+    if (subscriptionResult.error) {
+      subscriptionStatus.textContent = "تعذر تحميل حالة الاشتراك: " + subscriptionResult.error.message;
       return;
     }
 
-    const item = Array.isArray(data) ? data[0] : data;
+    const active = Array.isArray(subscriptionResult.data)
+      ? subscriptionResult.data[0] : subscriptionResult.data;
+    const request = Array.isArray(requestResult.data)
+      ? requestResult.data[0] : requestResult.data;
 
-    if (!item) {
-      subscriptionStatus.textContent = "لا يوجد اشتراك نشط حاليًا. يمكنك الانتقال إلى صفحة الاشتراكات لإرسال طلبك.";
+    if (active && active.status === "active") {
+      const endDate = active.ends_at
+        ? new Date(active.ends_at).toLocaleDateString("ar-EG")
+        : "غير محدد";
+      subscriptionStatus.textContent = "اشتراكك نشط حتى: " + endDate;
       return;
     }
 
-    const endDate = item.ends_at
-      ? new Date(item.ends_at).toLocaleDateString('ar-EG')
-      : 'غير محدد';
+    if (requestResult.error) {
+      subscriptionStatus.textContent =
+        "لا يوجد اشتراك نشط حاليًا. تعذر تحميل حالة آخر طلب: " + requestResult.error.message;
+      return;
+    }
 
-    subscriptionStatus.textContent = item.status === 'active'
-      ? 'اشتراكك نشط حتى: ' + endDate
-      : 'حالة الاشتراك: ' + (item.status || 'غير نشط');
+    if (request && request.status === "pending") {
+      const sentAt = request.created_at
+        ? new Date(request.created_at).toLocaleDateString("ar-EG") : "";
+      subscriptionStatus.textContent =
+        "طلب اشتراكك قيد المراجعة" +
+        (sentAt ? " منذ " + sentAt : "") +
+        ". لا تحتاج إلى إرسال طلب آخر الآن.";
+      return;
+    }
+
+    if (request && request.status === "rejected") {
+      subscriptionStatus.textContent =
+        "آخر طلب اشتراك تم رفضه. راجع بيانات التحويل أو تواصل مع مسؤول الأكاديمية قبل إرسال طلب جديد.";
+      return;
+    }
+
+    if (active && active.status === "expired") {
+      subscriptionStatus.textContent =
+        "انتهى اشتراكك السابق. يمكنك تجديده من صفحة الاشتراكات.";
+      return;
+    }
+
+    subscriptionStatus.textContent =
+      "لا يوجد اشتراك نشط أو طلب قيد المراجعة. يمكنك الاشتراك من الصفحة المخصصة.";
   }
 
   // COPY VODAFONE CASH NUMBER
