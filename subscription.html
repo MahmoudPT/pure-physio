@@ -96,6 +96,10 @@ document.getElementById("paymentForm").addEventListener("submit", async function
   const button = document.getElementById("submitButton");
   const plan = document.getElementById("plan").value;
   const reference = document.getElementById("reference").value.trim();
+  if (!supabaseClient) {
+    message.textContent = "خدمة الحسابات غير متاحة حاليًا. حدّث الصفحة وحاول مرة أخرى.";
+    return;
+  }
   const file = document.getElementById("receipt").files[0];
 
   if (!file || !reference || !plan) {
