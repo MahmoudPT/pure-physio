@@ -101,6 +101,22 @@
       color: #45565c;
     }
 
+
+    .article-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 22px;color:#647783;font-size:13px}
+    .article-tools button{padding:8px 13px;font-size:13px}
+    .reading-track{height:5px;background:#e5eeee;position:sticky;top:0;z-index:20}
+    #readingProgress{height:100%;width:0;background:#168477;transition:width .1s}
+    .toc{background:#f5faf9;border:1px solid #e0eeeb;border-radius:12px;padding:16px 18px;margin:22px 0}
+    .toc strong{display:block;color:#123f46;margin-bottom:8px}
+    .toc ol{margin:0;padding-inline-start:22px;columns:2;column-gap:28px}
+    .toc li{break-inside:avoid;margin:4px 0}
+    .toc a{color:#168477;text-decoration:none;font-size:14px}
+    .toc a:hover{text-decoration:underline}
+    #content h2{scroll-margin-top:24px}
+    .article-end{margin-top:28px;padding-top:18px;border-top:1px solid #e5eeee;display:flex;flex-wrap:wrap;gap:12px}
+    .article-end a{color:#168477;font-weight:bold;text-decoration:none}
+    @media(max-width:600px){.toc ol{columns:1}.article-tools{gap:8px}}
+
     .disclaimer {
       margin-top: 30px;
       padding: 15px;
@@ -151,6 +167,7 @@
 </head>
 
 <body>
+<div class="reading-track" aria-hidden="true"><div id="readingProgress"></div></div>
 
 <header>
   <h1>PURE PHYSIO</h1>
@@ -166,8 +183,21 @@
     </div>
 
     <h1 id="title">Loading article...</h1>
-
+    <div class="article-tools">
+      <span id="readingTime"></span>
+      <span aria-hidden="true">•</span>
+      <span id="updatedLabel"></span>
+      <button type="button" id="printButton">Print article</button>
+      <button type="button" id="shareButton">Share article</button>
+    </div>
+    <nav class="toc" id="toc" aria-label="Table of contents">
+      <strong id="tocTitle">In this article</strong>
+      <ol id="tocList"></ol>
+    </nav>
     <div id="content"></div>
+    <div class="article-end">
+      <a href="blog.html" id="moreArticles">Explore more articles →</a>
+    </div>
 
     <div class="disclaimer" id="disclaimer"></div>
 
@@ -807,12 +837,28 @@ function renderArticle() {
 
   title.textContent = article.title[index];
 
+  const tocList = document.getElementById("tocList");
+  tocList.replaceChildren();
+  document.getElementById("tocTitle").textContent =
+    language === "en" ? "In this article" : "محتويات المقال";
+  document.getElementById("updatedLabel").textContent =
+    language === "en" ? "Educational guide" : "دليل تعليمي";
+  document.getElementById("moreArticles").textContent =
+    language === "en" ? "Explore more articles →" : "استكشف مقالات أخرى ←";
+
   content.replaceChildren();
 
   article.sections.forEach(function(section) {
 
     const heading = document.createElement("h2");
     heading.textContent = section[index];
+    heading.id = "section-" + article.sections.indexOf(section);
+    const item = document.createElement("li");
+    const jump = document.createElement("a");
+    jump.href = "#" + heading.id;
+    jump.textContent = section[index];
+    item.appendChild(jump);
+    tocList.appendChild(item);
 
     const paragraph = document.createElement("p");
     paragraph.textContent = section[index + 2];
@@ -821,6 +867,16 @@ function renderArticle() {
     content.appendChild(paragraph);
 
   });
+
+  const wordCount = article.sections.reduce((total, section) =>
+    total + section[index + 2].trim().split(/\\s+/).length, 0);
+  const minutes = Math.max(1, Math.ceil(wordCount / (language === "en" ? 200 : 130)));
+  document.getElementById("readingTime").textContent =
+    language === "en" ? minutes + " min read" : minutes + " دقائق قراءة";
+  document.getElementById("printButton").textContent =
+    language === "en" ? "Print article" : "طباعة المقال";
+  document.getElementById("shareButton").textContent =
+    language === "en" ? "Share article" : "مشاركة المقال";
 
   languageButton.textContent =
     language === "en" ? "العربية" : "English";
@@ -854,6 +910,26 @@ document
 
   });
 
+
+/* =====================================================
+   ARTICLE UTILITIES
+===================================================== */
+document.getElementById("printButton").addEventListener("click", () => window.print());
+document.getElementById("shareButton").addEventListener("click", async () => {
+  const shareData = { title: document.getElementById("title").textContent, url: window.location.href };
+  try {
+    if (navigator.share) await navigator.share(shareData);
+    else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(shareData.url);
+      document.getElementById("shareButton").textContent = language === "en" ? "Link copied" : "تم نسخ الرابط";
+    }
+  } catch (error) { /* Sharing was cancelled or unavailable. */ }
+});
+window.addEventListener("scroll", () => {
+  const available = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = available > 0 ? (window.scrollY / available) * 100 : 0;
+  document.getElementById("readingProgress").style.width = Math.min(100, progress) + "%";
+});
 
 /* =====================================================
    FOOTER YEAR
