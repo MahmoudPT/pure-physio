@@ -869,7 +869,7 @@ function renderArticle() {
   });
 
   const wordCount = article.sections.reduce((total, section) =>
-    total + section[index + 2].trim().split(/\\s+/).length, 0);
+    total + section[index + 2].trim().split(/\s+/).length, 0);
   const minutes = Math.max(1, Math.ceil(wordCount / (language === "en" ? 200 : 130)));
   document.getElementById("readingTime").textContent =
     language === "en" ? minutes + " min read" : minutes + " دقائق قراءة";
